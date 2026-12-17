@@ -12,9 +12,9 @@
 :root,:root[data-theme=dark],:root[data-theme=light]{color-scheme:light;--bg:#fffaea;--card:#fff;--ink:#3b2a12;--mute:#85704d;--red:#ffe382;--redd:#b86200;--jade:#1f9b7f;--line:#f5e2a6;--chip:#fff0bf;--yel:#fff}
 *{box-sizing:border-box;min-width:0;-webkit-tap-highlight-color:transparent}
 html{background:#fff1c4}
-body{margin:0 auto;max-width:480px;min-height:100vh;background:var(--bg);color:var(--ink);font:16px/1.55 "Noto Sans KR",system-ui,sans-serif;overflow-x:clip;box-shadow:0 0 40px rgba(230,170,0,.2)}
-h1,h2,h3,.nm,.fl b,.total b{font-weight:800;letter-spacing:-.02em}
-nav button span,.days button{font-weight:600}
+body{margin:0 auto;max-width:480px;min-height:100vh;background:var(--bg);color:var(--ink);font:14px/1.55 "Noto Sans KR",system-ui,sans-serif;overflow-x:clip;box-shadow:0 0 40px rgba(230,170,0,.2)}
+h1,h2,h3,.nm,.fl b,.total b{font-weight:700;letter-spacing:-.02em}
+nav button span,.days button{font-weight:500}
 html{word-break:keep-all;overflow-wrap:break-word;line-break:strict}
 .zh{font-family:"Noto Sans SC","PingFang SC","Microsoft YaHei",sans-serif;word-break:normal}
 button{font:inherit;color:inherit}
@@ -31,20 +31,20 @@ header{padding:calc(16px + env(safe-area-inset-top)) 16px 4px}
 .bp .k{display:block;font-size:11px;color:#6b4e00;letter-spacing:.03em}
 .bp-top{display:flex;justify-content:space-between}
 .bp-route{display:flex;align-items:center;margin-top:8px}
-.bp-route b{display:block;font-size:21px;font-weight:800;line-height:1.2;white-space:nowrap}
+.bp-route b{display:block;font-size:18px;font-weight:700;line-height:1.2;white-space:nowrap}
 .bp-route .r{text-align:right}
 .bp-plane{flex:1;text-align:center;color:#6b4e00;font-size:14px;white-space:nowrap;padding-top:14px}
 .bp-f{display:flex;gap:16px;margin-top:10px}
-.bp-f b{display:block;font-size:13px;font-weight:700;white-space:nowrap}
+.bp-f b{display:block;font-size:12px;font-weight:600;white-space:nowrap}
 .bp-stub{width:80px;flex:none;border-left:2px dashed #fff;display:flex;flex-direction:column;justify-content:center;align-items:center;gap:4px}
-.dday{font-size:22px;font-weight:800;white-space:nowrap}
+.dday{font-size:18px;font-weight:700;white-space:nowrap}
 .notch{position:absolute;right:71px;width:18px;height:18px;border-radius:50%;background:var(--bg)}
 .notch.t{top:-9px}.notch.b{bottom:-9px}
 nav{position:fixed;left:50%;transform:translateX(-50%);bottom:0;width:100%;max-width:480px;z-index:10;background:var(--card);border-top:2px solid var(--line);padding-bottom:env(safe-area-inset-bottom);border-radius:22px 22px 0 0;box-shadow:0 -4px 16px rgba(230,170,0,.15)}
 nav .wrap{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));padding:6px 6px}
 nav button{border:0;background:transparent;color:var(--mute);padding:6px 2px;min-height:50px;border-radius:16px;cursor:pointer;display:flex;align-items:center;justify-content:center}
 nav button svg{width:24px;height:24px}
-nav button span{font-size:15px;white-space:nowrap}
+nav button span{font-size:13px;white-space:nowrap}
 nav button[aria-selected=true]{color:var(--redd);background:var(--chip)}
 nav button:focus-visible{outline:3px solid var(--red)}
 </style>
@@ -73,15 +73,15 @@ main{padding:16px 16px calc(100px + env(safe-area-inset-bottom))}
 body.nohead main{padding-top:calc(16px + env(safe-area-inset-top))}
 header[hidden]{display:none}
 section[hidden]{display:none}
-h2{font-size:24px;line-height:1.15;margin:8px 0 12px;color:var(--redd)}
+h2{font-size:20px;line-height:1.15;margin:8px 0 12px;color:var(--redd)}
 .note{background:var(--chip);border:2px dashed #f0a800;border-radius:18px;padding:12px 14px;font-size:15px;margin:0 0 14px}
 .note b{color:var(--redd)}
 .days{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:6px;margin-bottom:14px}
-.days button{border:2px solid var(--line);background:var(--card);border-radius:14px;padding:6px 0;min-height:44px;cursor:pointer;text-align:center;line-height:1.25;font-size:13px}
+.days button{border:2px solid var(--line);background:var(--card);border-radius:14px;padding:6px 0;min-height:44px;cursor:pointer;text-align:center;line-height:1.25;font-size:12px}
 .days button[aria-pressed=true]{border-color:var(--red);background:var(--red);color:var(--ink)}
 .sum{list-style:none;margin:0;padding:0;background:var(--card);border:2px solid var(--line);border-radius:20px}
-.sum li{display:grid;grid-template-columns:76px minmax(0,1fr);gap:8px;padding:12px 14px;border-bottom:1px dashed var(--line);font-size:15px;cursor:pointer}.sum li:last-child{border:0;cursor:default}
-.sum b{font-weight:800}
+.sum li{display:grid;grid-template-columns:76px minmax(0,1fr);gap:8px;padding:12px 14px;border-bottom:1px dashed var(--line);font-size:13px;cursor:pointer}.sum li:last-child{border:0;cursor:default}
+.sum b{font-weight:600}
 .tl{list-style:none;margin:0;padding:0;border-left:3px solid var(--line);margin-left:8px}
 .tl li{position:relative;padding:0 0 14px 18px}
 .tl li::before{content:"";position:absolute;left:-9px;top:18px;width:15px;height:15px;border-radius:50%;background:var(--bg);border:3px solid #f0a800}
@@ -90,33 +90,33 @@ h2{font-size:24px;line-height:1.15;margin:8px 0 12px;color:var(--redd)}
 .tag.k-관광{background:#e3f3ee;color:var(--jade)}
 .tag.k-카페,.tag.k-마사지{background:#f1ecfa;color:#5b3fa0}
 .tag.k-기타,.tag.k-이동,.tag.k-숙소{background:#eee;color:var(--mute)}
-.nm{font-size:18px}
-.lk{color:inherit;text-decoration:underline;text-decoration-color:var(--red);text-decoration-thickness:3px;text-underline-offset:3px}.lk .ar{font-size:13px;color:var(--jade);margin-left:4px;text-decoration:none;display:inline-block}
-.flrow{display:grid;grid-template-columns:minmax(0,1fr) auto minmax(0,1fr);gap:8px;align-items:center;margin:10px 0 6px;font-size:14px;color:var(--mute)}
-.flrow b{display:block;color:var(--ink);font-size:16px}.flrow small{display:block;font-size:13px}
-.sign{margin:10px 0;background:var(--chip);border:2px solid var(--red);border-radius:14px;padding:10px 12px;text-align:center}.sign small{display:block;color:var(--mute);font-size:13px}.sign b{font-size:clamp(15px,4.8vw,20px);overflow-wrap:anywhere}
-.pk{display:grid;grid-template-columns:auto minmax(0,1fr);gap:4px 12px;margin:0;font-size:14px}.pk dt{color:var(--mute)}.pk dd{margin:0}
+.nm{font-size:16px}
+.lk{color:inherit;text-decoration:underline;text-decoration-color:var(--red);text-decoration-thickness:2px;text-underline-offset:3px}.lk .ar{font-size:13px;color:var(--jade);margin-left:4px;text-decoration:none;display:inline-block}
+.flrow{display:grid;grid-template-columns:minmax(0,1fr) auto minmax(0,1fr);gap:8px;align-items:center;margin:10px 0 6px;font-size:12px;color:var(--mute)}
+.flrow b{display:block;color:var(--ink);font-size:14px;font-weight:600}.flrow small{display:block;font-size:13px}
+.sign{margin:10px 0;background:var(--chip);border:2px solid var(--red);border-radius:14px;padding:10px 12px;text-align:center}.sign small{display:block;color:var(--mute);font-size:13px}.sign b{font-size:clamp(14px,4.4vw,17px);font-weight:600;overflow-wrap:anywhere}
+.pk{display:grid;grid-template-columns:auto minmax(0,1fr);gap:4px 12px;margin:0;font-size:13px}.pk dt{color:var(--mute)}.pk dd{margin:0}
 .tag.k-항공{background:#e6f0ff;color:#2a5bb8}
-.memo{color:var(--mute);font-size:14px}
+.memo{color:var(--mute);font-size:13px}
 .zhrow{display:flex;flex-wrap:wrap;gap:6px;margin-top:8px}
-.cp{border:1px dashed var(--line);background:transparent;border-radius:10px;padding:6px 10px;min-height:40px;cursor:pointer;text-align:left;font-size:16px}
+.cp{border:1px dashed var(--line);background:transparent;border-radius:10px;padding:5px 9px;min-height:34px;cursor:pointer;text-align:left;font-size:14px}
 .cp:active{background:var(--chip)}
-.cp.addr{font-size:14px}
+.cp.addr{font-size:12px}
 .acts{display:flex;gap:6px;margin-top:8px;flex-wrap:wrap}
 .acts a,.acts button{flex:1 1 auto;text-align:center;text-decoration:none;border:0;border-radius:14px;padding:10px;min-height:44px;font-weight:600;font-size:14px;cursor:pointer}
 .acts .map{background:var(--jade);color:#fff}
 .acts .taxi{background:var(--ink);color:var(--bg)}
-.tip{font-size:14px;margin-top:8px;background:#fff6d6;border-radius:12px;padding:8px 10px}.tip b{display:block;font-size:12px;color:var(--redd);margin-bottom:2px}
+.tip{font-size:12.5px;margin-top:8px;background:#fff6d6;border-radius:12px;padding:8px 10px}.tip b{display:block;font-size:11px;font-weight:600;color:var(--redd);margin-bottom:2px}
 .search{width:100%;font-size:16px;padding:12px 14px;border-radius:12px;border:1px solid var(--line);background:var(--card);color:var(--ink);margin-bottom:10px}
 .search:focus,.cp:focus-visible,.acts a:focus-visible,.acts button:focus-visible,.days button:focus-visible{outline:3px solid var(--red);outline-offset:2px}
 .filters{display:flex;flex-wrap:wrap;gap:6px;margin-bottom:12px}
-.filters button{border:1px solid var(--line);background:var(--card);border-radius:16px;padding:4px 11px;min-height:36px;font-size:14px;cursor:pointer}
+.filters button{border:1px solid var(--line);background:var(--card);border-radius:16px;padding:4px 10px;min-height:34px;font-size:13px;cursor:pointer}
 .filters button[aria-pressed=true]{background:var(--ink);color:var(--bg)}
 .list{display:grid;gap:10px}
 .seg{display:grid;grid-template-columns:1fr 1fr;background:var(--chip);border-radius:16px;padding:4px;margin:4px 0 12px}
-.seg button{border:0;background:transparent;border-radius:12px;min-height:42px;font-weight:700;color:var(--mute);cursor:pointer}
+.seg button{border:0;background:transparent;border-radius:12px;min-height:40px;font-weight:600;font-size:14px;color:var(--mute);cursor:pointer}
 .seg button[aria-pressed=true]{background:var(--card);color:var(--ink);box-shadow:0 1px 3px rgba(0,0,0,.08)}
-.more{margin:16px 0 0;font-size:18px}.more:first-child{margin-top:0}
+.more{margin:16px 0 0;font-size:16px}.more:first-child{margin-top:0}
 .more small{color:var(--mute);font-weight:400;font-size:14px}
 </style>
 <main>
@@ -137,10 +137,10 @@ h2{font-size:24px;line-height:1.15;margin:8px 0 12px;color:var(--redd)}
 <style>
 .phr{display:grid;gap:8px}
 .ph{width:100%;text-align:left;cursor:pointer;background:var(--card);border:1px solid var(--line);border-radius:12px;padding:10px 14px;min-height:44px}
-.ph .zh{font-size:22px;font-weight:700;display:block;line-height:1.3}
-.ph .py{color:var(--jade);font-size:14px}
-.ph .ko{font-size:15px}
-h3{font-size:17px;margin:18px 0 8px}
+.ph .zh{font-size:18px;font-weight:600;display:block;line-height:1.3}
+.ph .py{color:var(--jade);font-size:12px}
+.ph .ko{font-size:13px}
+h3{font-size:15px;margin:18px 0 8px}
 </style>
 <section id="s-talk" hidden>
   <h2>바로 쓰는 중국어</h2>
@@ -151,7 +151,7 @@ h3{font-size:17px;margin:18px 0 8px}
 <style>
 .calc{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:10px}
 .calc label{font-size:14px;color:var(--mute);display:block}
-.calc input{width:100%;font-size:26px;font-weight:800;padding:10px 12px;border-radius:12px;border:1px solid var(--line);background:var(--card);color:var(--ink)}
+.calc input{width:100%;font-size:22px;font-weight:600;padding:10px 12px;border-radius:12px;border:1px solid var(--line);background:var(--card);color:var(--ink)}
 .rate{display:flex;align-items:center;gap:8px;margin:10px 0 4px;font-size:14px;color:var(--mute);flex-wrap:wrap}
 .rate input{width:90px;font-size:16px;padding:8px;border-radius:10px;border:1px solid var(--line);background:var(--card);color:var(--ink)}
 .quick{display:flex;flex-wrap:wrap;gap:6px;margin-top:8px}
@@ -181,9 +181,9 @@ h3{font-size:17px;margin:18px 0 8px}
 <style>
 .bk{list-style:none;margin:0;padding:0;background:var(--card);border:2px solid var(--line);border-radius:20px}
 .bk li{display:flex;justify-content:space-between;align-items:center;gap:10px;padding:12px 16px;border-bottom:1px solid var(--line)}.bk li:last-child{border:0}
-.bk b{display:block;font-weight:700}.bk small{color:var(--mute);font-size:13px}.bk .n{font-weight:700;font-variant-numeric:tabular-nums;white-space:nowrap}
+.bk b{display:block;font-weight:600}.bk small{color:var(--mute);font-size:13px}.bk .n{font-weight:600;font-variant-numeric:tabular-nums;white-space:nowrap}
 .total{display:flex;justify-content:space-between;align-items:baseline;margin:0 0 10px}
-.total b{font-size:28px}
+.total b{font-size:22px}
 .hotel{margin-top:16px}
 </style>
 <section id="s-book" hidden>
@@ -202,7 +202,7 @@ h3{font-size:17px;margin:18px 0 8px}
 #big .t3{font-size:22px;margin-top:22px;color:#b86200;font-weight:700}
 #big .k{margin-top:24px;color:#777;font-size:15px}
 #big button{position:absolute;top:14px;right:14px;border:0;background:#eee;border-radius:22px;padding:10px 18px;min-height:44px;font-weight:700;cursor:pointer}
-#toast{position:fixed;left:50%;bottom:calc(90px + env(safe-area-inset-bottom));transform:translateX(-50%) translateY(20px);background:var(--ink);color:var(--bg);padding:10px 18px;border-radius:22px;font-size:15px;opacity:0;transition:.2s;pointer-events:none;z-index:30;max-width:90vw}
+#toast{position:fixed;left:50%;bottom:calc(90px + env(safe-area-inset-bottom));transform:translateX(-50%) translateY(20px);background:var(--ink);color:var(--bg);padding:8px 16px;border-radius:22px;font-size:13px;opacity:0;transition:.2s;pointer-events:none;z-index:30;max-width:90vw}
 #toast.on{opacity:1;transform:translateX(-50%) translateY(0)}
 footer{color:var(--mute);font-size:13px;padding:0 0 40px}
 </style>
