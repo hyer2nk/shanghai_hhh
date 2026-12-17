@@ -1,0 +1,364 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#fffaea">
+<title>혤허니유니 상하이 모임</title>
+<meta name="claude:search" content="혤허니유니 모임의 상하이 여행용 모바일 전용 포켓 가이드. 날짜별 일정, 식당·장소 중국어 이름과 주소 복사, 고덕지도 열기, 택시 기사에게 보여주는 큰 글씨 카드, 여행 중국어, 환율 계산기와 준비물 체크리스트, 예약 내역이 있다. 노란 보딩패스 모양 머리글과 둥근 카드, 아래쪽 탭바가 있는 귀여운 휴대폰 앱 같은 화면.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@400;600;800&family=Noto+Sans+SC:wght@500;700&display=swap" rel="stylesheet">
+<style>
+:root,:root[data-theme=dark],:root[data-theme=light]{color-scheme:light;--bg:#fffaea;--card:#fff;--ink:#3b2a12;--mute:#85704d;--red:#ffe382;--redd:#b86200;--jade:#1f9b7f;--line:#f5e2a6;--chip:#fff0bf;--yel:#fff}
+*{box-sizing:border-box;min-width:0;-webkit-tap-highlight-color:transparent}
+html{background:#fff1c4}
+body{margin:0 auto;max-width:480px;min-height:100vh;background:var(--bg);color:var(--ink);font:16px/1.55 "Noto Sans KR",system-ui,sans-serif;overflow-x:clip;box-shadow:0 0 40px rgba(230,170,0,.2)}
+h1,h2,h3,.nm,.fl b,.total b{font-weight:800;letter-spacing:-.02em}
+nav button span,.days button{font-weight:600}
+html{word-break:keep-all;overflow-wrap:break-word;line-break:strict}
+.zh{font-family:"Noto Sans SC","PingFang SC","Microsoft YaHei",sans-serif;word-break:normal}
+button{font:inherit;color:inherit}
+.wrap{padding:0 16px}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+
+<style>
+header{padding:calc(16px + env(safe-area-inset-top)) 16px 4px}
+.bp{position:relative;display:flex;background:var(--red);border-radius:18px;color:var(--ink)}
+.bp-main{flex:1;padding:14px 12px 14px 16px}
+.bp .k{display:block;font-size:11px;color:#6b4e00;letter-spacing:.03em}
+.bp-top{display:flex;justify-content:space-between}
+.bp-route{display:flex;align-items:center;margin-top:8px}
+.bp-route b{display:block;font-size:21px;font-weight:800;line-height:1.2;white-space:nowrap}
+.bp-route .r{text-align:right}
+.bp-plane{flex:1;text-align:center;color:#6b4e00;font-size:14px;white-space:nowrap;padding-top:14px}
+.bp-f{display:flex;gap:16px;margin-top:10px}
+.bp-f b{display:block;font-size:13px;font-weight:700;white-space:nowrap}
+.bp-stub{width:80px;flex:none;border-left:2px dashed #fff;display:flex;flex-direction:column;justify-content:center;align-items:center;gap:4px}
+.dday{font-size:22px;font-weight:800;white-space:nowrap}
+.notch{position:absolute;right:71px;width:18px;height:18px;border-radius:50%;background:var(--bg)}
+.notch.t{top:-9px}.notch.b{bottom:-9px}
+nav{position:fixed;left:50%;transform:translateX(-50%);bottom:0;width:100%;max-width:480px;z-index:10;background:var(--card);border-top:2px solid var(--line);padding-bottom:env(safe-area-inset-bottom);border-radius:22px 22px 0 0;box-shadow:0 -4px 16px rgba(230,170,0,.15)}
+nav .wrap{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));padding:6px 6px}
+nav button{border:0;background:transparent;color:var(--mute);padding:6px 2px;min-height:50px;border-radius:16px;cursor:pointer;display:flex;align-items:center;justify-content:center}
+nav button svg{width:24px;height:24px}
+nav button span{font-size:15px;white-space:nowrap}
+nav button[aria-selected=true]{color:var(--redd);background:var(--chip)}
+nav button:focus-visible{outline:3px solid var(--red)}
+</style>
+<header>
+  <div class="bp">
+    <div class="bp-main">
+      <div class="bp-top"><span class="k">BOARDING PASS</span><span class="k">ZE871 · ZE872</span></div>
+      <div class="bp-route">
+        <div><span class="k">ICN</span><b>스물아홉</b></div>
+        <div class="bp-plane">— ✈ —</div>
+        <div class="r"><span class="k">PVG</span><b>서른</b></div>
+      </div>
+      <div class="bp-f">
+        <div><span class="k">PAX</span><b>혤·허니·유니</b></div>
+        <div><span class="k">DATE</span><b>12.30–1.2</b></div>
+      </div>
+    </div>
+    <span class="notch t" aria-hidden="true"></span><span class="notch b" aria-hidden="true"></span>
+    <div class="bp-stub"><span class="k">탑승까지</span><span class="dday" id="dday"></span></div>
+  </div>
+</header>
+<nav><div class="wrap" role="tablist" id="tabs"></div></nav>
+
+<style>
+main{padding:16px 16px calc(100px + env(safe-area-inset-bottom))}
+body.nohead main{padding-top:calc(16px + env(safe-area-inset-top))}
+header[hidden]{display:none}
+section[hidden]{display:none}
+h2{font-size:24px;line-height:1.15;margin:8px 0 12px;color:var(--redd)}
+.note{background:var(--chip);border:2px dashed #f0a800;border-radius:18px;padding:12px 14px;font-size:15px;margin:0 0 14px}
+.note b{color:var(--redd)}
+.days{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:6px;margin-bottom:14px}
+.days button{border:2px solid var(--line);background:var(--card);border-radius:14px;padding:6px 0;min-height:44px;cursor:pointer;text-align:center;line-height:1.25;font-size:13px}
+.days button[aria-pressed=true]{border-color:var(--red);background:var(--red);color:var(--ink)}
+.sum{list-style:none;margin:0;padding:0;background:var(--card);border:2px solid var(--line);border-radius:20px}
+.sum li{display:grid;grid-template-columns:76px minmax(0,1fr);gap:8px;padding:12px 14px;border-bottom:1px dashed var(--line);font-size:15px;cursor:pointer}.sum li:last-child{border:0;cursor:default}
+.sum b{font-weight:800}
+.tl{list-style:none;margin:0;padding:0;border-left:3px solid var(--line);margin-left:8px}
+.tl li{position:relative;padding:0 0 14px 18px}
+.tl li::before{content:"";position:absolute;left:-9px;top:18px;width:15px;height:15px;border-radius:50%;background:var(--bg);border:3px solid #f0a800}
+.card{background:var(--card);border:2px solid var(--line);border-radius:20px;padding:12px 14px}
+.tag{display:inline-block;font-size:13px;font-weight:600;padding:1px 8px;border-radius:10px;background:var(--chip);color:var(--redd);margin-right:6px}
+.tag.k-관광{background:#e3f3ee;color:var(--jade)}
+.tag.k-카페,.tag.k-마사지{background:#f1ecfa;color:#5b3fa0}
+.tag.k-기타,.tag.k-이동,.tag.k-숙소{background:#eee;color:var(--mute)}
+.nm{font-size:18px}
+.lk{color:inherit;text-decoration:underline;text-decoration-color:var(--red);text-decoration-thickness:3px;text-underline-offset:3px}.lk .ar{font-size:13px;color:var(--jade);margin-left:4px;text-decoration:none;display:inline-block}
+.flrow{display:grid;grid-template-columns:minmax(0,1fr) auto minmax(0,1fr);gap:8px;align-items:center;margin:10px 0 6px;font-size:14px;color:var(--mute)}
+.flrow b{display:block;color:var(--ink);font-size:16px}.flrow small{display:block;font-size:13px}
+.sign{margin:10px 0;background:var(--chip);border:2px solid var(--red);border-radius:14px;padding:10px 12px;text-align:center}.sign small{display:block;color:var(--mute);font-size:13px}.sign b{font-size:clamp(15px,4.8vw,20px);overflow-wrap:anywhere}
+.pk{display:grid;grid-template-columns:auto minmax(0,1fr);gap:4px 12px;margin:0;font-size:14px}.pk dt{color:var(--mute)}.pk dd{margin:0}
+.tag.k-항공{background:#e6f0ff;color:#2a5bb8}
+.memo{color:var(--mute);font-size:14px}
+.zhrow{display:flex;flex-wrap:wrap;gap:6px;margin-top:8px}
+.cp{border:1px dashed var(--line);background:transparent;border-radius:10px;padding:6px 10px;min-height:40px;cursor:pointer;text-align:left;font-size:16px}
+.cp:active{background:var(--chip)}
+.cp.addr{font-size:14px}
+.acts{display:flex;gap:6px;margin-top:8px;flex-wrap:wrap}
+.acts a,.acts button{flex:1 1 auto;text-align:center;text-decoration:none;border:0;border-radius:14px;padding:10px;min-height:44px;font-weight:600;font-size:14px;cursor:pointer}
+.acts .map{background:var(--jade);color:#fff}
+.acts .taxi{background:var(--ink);color:var(--bg)}
+.tip{font-size:14px;margin-top:8px;background:#fff6d6;border-radius:12px;padding:8px 10px}.tip b{display:block;font-size:12px;color:var(--redd);margin-bottom:2px}
+.search{width:100%;font-size:16px;padding:12px 14px;border-radius:12px;border:1px solid var(--line);background:var(--card);color:var(--ink);margin-bottom:10px}
+.search:focus,.cp:focus-visible,.acts a:focus-visible,.acts button:focus-visible,.days button:focus-visible{outline:3px solid var(--red);outline-offset:2px}
+.filters{display:flex;flex-wrap:wrap;gap:6px;margin-bottom:12px}
+.filters button{border:1px solid var(--line);background:var(--card);border-radius:16px;padding:4px 11px;min-height:36px;font-size:14px;cursor:pointer}
+.filters button[aria-pressed=true]{background:var(--ink);color:var(--bg)}
+.list{display:grid;gap:10px}
+.seg{display:grid;grid-template-columns:1fr 1fr;background:var(--chip);border-radius:16px;padding:4px;margin:4px 0 12px}
+.seg button{border:0;background:transparent;border-radius:12px;min-height:42px;font-weight:700;color:var(--mute);cursor:pointer}
+.seg button[aria-pressed=true]{background:var(--card);color:var(--ink);box-shadow:0 1px 3px rgba(0,0,0,.08)}
+.more{margin:16px 0 0;font-size:18px}.more:first-child{margin-top:0}
+.more small{color:var(--mute);font-weight:400;font-size:14px}
+</style>
+<main>
+
+<section id="s-plan">
+  <div class="days" id="days"></div>
+  <ol class="tl" id="timeline"></ol>
+</section>
+
+<section id="s-places" hidden>
+  <div class="seg" id="seg"><button data-s="mine" aria-pressed="true">우리 리스트</button><button data-s="ref" aria-pressed="false">더 찾아보기</button></div>
+  <p class="memo" style="margin-top:-6px">이름을 누르면 고덕지도가 열리고, 한자·주소를 누르면 복사돼요.</p>
+  <input class="search" id="q" type="search" placeholder="이름, 메뉴로 검색 (예: 훠궈, 에그타르트)" aria-label="리스트 검색">
+  <div class="filters" id="filters"></div>
+  <div class="list" id="plist"></div>
+</section>
+
+<style>
+.phr{display:grid;gap:8px}
+.ph{width:100%;text-align:left;cursor:pointer;background:var(--card);border:1px solid var(--line);border-radius:12px;padding:10px 14px;min-height:44px}
+.ph .zh{font-size:22px;font-weight:700;display:block;line-height:1.3}
+.ph .py{color:var(--jade);font-size:14px}
+.ph .ko{font-size:15px}
+h3{font-size:17px;margin:18px 0 8px}
+</style>
+<section id="s-talk" hidden>
+  <h2>바로 쓰는 중국어</h2>
+  <p class="memo" style="margin-top:-6px">누르면 크게 띄워서 보여줄 수 있어요.</p>
+  <div id="phrases"></div>
+</section>
+
+<style>
+.calc{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:10px}
+.calc label{font-size:14px;color:var(--mute);display:block}
+.calc input{width:100%;font-size:26px;font-weight:800;padding:10px 12px;border-radius:12px;border:1px solid var(--line);background:var(--card);color:var(--ink)}
+.rate{display:flex;align-items:center;gap:8px;margin:10px 0 4px;font-size:14px;color:var(--mute);flex-wrap:wrap}
+.rate input{width:90px;font-size:16px;padding:8px;border-radius:10px;border:1px solid var(--line);background:var(--card);color:var(--ink)}
+.quick{display:flex;flex-wrap:wrap;gap:6px;margin-top:8px}
+.quick button{border:1px solid var(--line);background:var(--card);border-radius:10px;padding:6px 12px;min-height:40px;cursor:pointer}
+.chk{list-style:none;padding:0;margin:0;display:grid;gap:6px}
+.chk label{display:flex;gap:10px;align-items:flex-start;background:var(--card);border:1px solid var(--line);border-radius:12px;padding:10px 12px;min-height:44px;cursor:pointer}
+.chk input{width:22px;height:22px;accent-color:var(--red);flex:none;margin-top:2px}
+.chk input:checked+span{text-decoration:line-through;color:var(--mute)}
+.chk small{display:block;color:var(--mute);font-size:13px}
+.prog{height:8px;background:var(--line);border-radius:4px;overflow:hidden;margin:6px 0 10px}
+.prog i{display:block;height:100%;background:var(--jade);width:0}
+</style>
+<section id="s-tools" hidden>
+  <h2>환율 계산</h2>
+  <div class="calc">
+    <div><label for="cny">위안 (¥)</label><input id="cny" type="number" inputmode="decimal" placeholder="0"></div>
+    <div><label for="krw">원 (₩)</label><input id="krw" type="number" inputmode="numeric" placeholder="0"></div>
+  </div>
+  <div class="rate"><label for="rate">1위안 =</label><input id="rate" type="number" inputmode="decimal" step="0.1" value="200"><span>원 · 출발 전에 실제 환율로 고쳐주세요</span></div>
+  <div class="quick" id="quick"></div>
+
+  <h2 style="margin-top:28px">준비물 체크</h2>
+  <div class="prog"><i id="bar"></i></div>
+  <ul class="chk" id="checklist"></ul>
+</section>
+
+<style>
+.bk{list-style:none;margin:0;padding:0;background:var(--card);border:2px solid var(--line);border-radius:20px}
+.bk li{display:flex;justify-content:space-between;align-items:center;gap:10px;padding:12px 16px;border-bottom:1px solid var(--line)}.bk li:last-child{border:0}
+.bk b{display:block;font-weight:700}.bk small{color:var(--mute);font-size:13px}.bk .n{font-weight:700;font-variant-numeric:tabular-nums;white-space:nowrap}
+.total{display:flex;justify-content:space-between;align-items:baseline;margin:0 0 10px}
+.total b{font-size:28px}
+.hotel{margin-top:16px}
+</style>
+<section id="s-book" hidden>
+  <h2>예약 내역</h2>
+  <b id="tot" hidden></b>
+  <ul class="bk" id="bkrows"></ul>
+  <div class="card hotel" id="hotelcard"></div>
+</section>
+</main>
+
+<style>
+#big{position:fixed;inset:0;z-index:20;background:#fff;color:#111;display:flex;flex-direction:column;justify-content:center;align-items:center;padding:24px;text-align:center}
+#big[hidden]{display:none}
+#big .t1{font-size:clamp(40px,12vw,84px);font-weight:700;line-height:1.15}
+#big .t2{font-size:clamp(20px,5.5vw,34px);margin-top:16px;line-height:1.35}
+#big .t3{font-size:22px;margin-top:22px;color:#b86200;font-weight:700}
+#big .k{margin-top:24px;color:#777;font-size:15px}
+#big button{position:absolute;top:14px;right:14px;border:0;background:#eee;border-radius:22px;padding:10px 18px;min-height:44px;font-weight:700;cursor:pointer}
+#toast{position:fixed;left:50%;bottom:calc(90px + env(safe-area-inset-bottom));transform:translateX(-50%) translateY(20px);background:var(--ink);color:var(--bg);padding:10px 18px;border-radius:22px;font-size:15px;opacity:0;transition:.2s;pointer-events:none;z-index:30;max-width:90vw}
+#toast.on{opacity:1;transform:translateX(-50%) translateY(0)}
+footer{color:var(--mute);font-size:13px;padding:0 0 40px}
+</style>
+<div id="big" role="dialog" aria-modal="true" aria-label="크게 보기" hidden>
+  <button id="bigx" type="button">닫기 ✕</button>
+  <div class="t1 zh" id="b1"></div>
+  <div class="t2 zh" id="b2"></div>
+  <div class="t3 zh" id="b3"></div>
+  <div class="k" id="b4"></div>
+</div>
+<div id="toast" role="status"></div>
+<footer class="wrap" style="padding-bottom:calc(100px + env(safe-area-inset-bottom))">영업시간과 주소는 가기 전에 고덕지도에서 한 번 더 확인하세요.</footer>
+
+<script>
+{
+const P=[
+ {id:"hotel",k:"숙소",ko:"상하이 하이시 호텔",en:"SHANGHAI HAIXI HOTEL",zh:"",addr:"上海市黄浦区瑞金二路202号",area:"신천지·텐즈팡",memo:"다푸차오(打浦桥)역 4번 출구에서 도보 3분. 텐즈팡 바로 옆. 중국어 호텔명은 트립닷컴 예약확인서에서 확인해 채워두세요."},
+ {id:"pvg",k:"이동",ko:"푸동공항 2터미널",zh:"上海浦东国际机场2号航站楼",addr:"浦东新区机场镇纬一路100号",area:"푸동",memo:"도착은 T2. 트립닷컴 픽업 택시(01:30)로 숙소까지."},
+ {id:"pvg2",k:"이동",ko:"푸동 국제공항 (귀국)",zh:"上海浦东国际机场",addr:"",area:"푸동",memo:"주광옥에서 저녁 먹고 택시로 공항까지. 체크인 마감 시간은 e티켓에서 확인하세요.",hide:1},
+ {id:"dongbei",k:"식사",ko:"동북인가",zh:"东北人家",addr:"",area:"동북 요리",memo:"꿔바로우, 지삼선 등 대중적인 요리.",food:"꿔바로우"},
+ {id:"disney",k:"관광",ko:"상하이 디즈니랜드",zh:"上海迪士尼乐园",addr:"浦东新区川沙新镇黄赵路310号",area:"푸동",memo:"DPA6(어드벤처 6개 우선입장) 클룩 예약 완료. 지하철 11호선 디즈니(迪士尼)역.",tip:"공식 앱에서 DPA 시간대 확인. 12월 말이라 추워요, 핫팩 챙기기."},
+ {id:"haidilao",k:"식사",ko:"하이디라오",zh:"海底捞火锅",addr:"",area:"지점 미정",memo:"중국 대표 훠궈 브랜드. 지점이 많으니 디즈니에서 돌아오는 길이나 숙소 근처로.",food:"훠궈",tip:"앱/위챗에서 원격 줄서기 가능. 늦게까지 여는 지점 많음."},
+ {id:"makeup",k:"기타",ko:"출장메이크업",zh:"",addr:"",area:"",memo:"우캉맨션 촬영 전. 방문 시간·장소 예약 내용 여기 적어두기."},
+ {id:"diandude",k:"식사",ko:"점도덕",zh:"点都德·德小馆",addr:"上海市浦东新区陆家嘴西路168号正大广场西区6楼614室",area:"루자주이 정대광장",memo:"광동식 딤섬 전문점.",food:"만두·딤섬",tip:"대표 메뉴는 홍미창펀(红米肠粉)."},
+ {id:"wukang",k:"관광",ko:"우캉맨션",zh:"武康大楼",addr:"淮海中路1850号",area:"프랑스 조계지",memo:"사진 스팟. 交通大学(자오퉁대학)역 7번 출구 도보 5분.",tip:"길 건너편 모퉁이가 정면 샷 포인트. 사람 많으니 오전 추천."},
+ {id:"apoli",k:"카페",ko:"아폴리 베이커리",zh:"AP意大利料理面包坊",addr:"上海市徐汇区兴国路380号",area:"우캉맨션 근처",memo:"해리포터 분위기 빵집. 우캉맨션에서 걸어서 갈 수 있는 본점.",tip:"주말 줄 있음. 피스타치오 계열 빵이 인기."},
+ {id:"taoyuan",k:"마사지",ko:"도원향",zh:"桃源乡",addr:"上海市黄浦区南京东路505号",area:"난징동루",memo:"제일 유명한 듯. 2호점 있음, 종아리 포함, 1시간 약 4만원.",tip:"예약 없이 가면 오래 기다릴 수 있어요. 미리 예약 추천."},
+ {id:"henjiu",k:"식사",ko:"헌지우이치엔",zh:"很久以前羊肉串",addr:"黄浦区南京东路830号第一百货商业中心B馆6楼",area:"난징동루",memo:"예약은 따로 안 되고 앱 웨이팅 가능. 숙소에서 걸어서 5분 거리에 다푸루 지점(다푸루 403호)이 있어요.",en:"Long Time Ago Mutton Chuan Dapu Rd Branch",food:"양꼬치",tip:"위챗에서 '很久以前羊肉串' 검색 → 원격 줄서기. 숙소 옆 다푸차오 르웨광(打浦桥日月光店) 지점도 있어요."},
+ {id:"siji",k:"식사",ko:"사계민복",zh:"四季民福烤鸭店",addr:"",area:"베이징덕",memo:"미쉐린 가이드 등재. 지점 여러 곳.",food:"북경오리 카오야"},
+ {id:"hongkui",k:"식사",ko:"홍쿠이지아",zh:"红盔甲·小龙虾",addr:"",area:"마라룽샤",memo:"마늘 마라룽샤. 따종디엔핑(大众点评)으로 예약 가능.",food:"마라룽샤",tip:"새벽까지 영업. 껍질 까주는 서비스 부탁 가능."},
+ {id:"laojishi",k:"식사",ko:"라오지스",zh:"老吉士酒家",addr:"上海市徐汇区天平路41号",area:"우캉맨션 근처",memo:"상하이 본토 요리, 미쉐린 가이드 등재. 점심 11:00–14:30, 저녁 17:00–21:30.",food:"홍소육",tip:"번호표 QR로 대기 확인. 한국어 메뉴판 있음."},
+ {id:"headspa",k:"마사지",ko:"푸동 루자주이 헤드스파",zh:"陆家嘴",addr:"",area:"푸동 루자주이",memo:"헤드스파. 가게 정해지면 이름 채워넣기."},
+ {id:"zhuguangyu",k:"식사",ko:"주광옥",zh:"朱光玉火锅馆",addr:"",area:"지점 미정",memo:"충칭 훠궈. 마지막 저녁 → 바로 공항.",food:"훠궈",tip:"맵기 단계 꼭 말하기: 微辣(약간 매운맛). 디저트 빙수류 인기."}
+];
+const EX=[{"id": "x0", "k": "식사", "ko": "가가탕포", "zh": "佳家汤包", "addr": "", "memo": "샤오롱바오 (탕포) · 육즙 가득한 만두 전문점", "food": "샤오롱바오 (탕포)", "extra": 1}, {"id": "x1", "k": "식사", "ko": "갈비수육", "zh": "谢大牛馆·中式卤牛排(上海首店)", "addr": "上海市静安区愚园支路18号(静安寺地铁站1号口步行320米)", "memo": "", "food": "", "extra": 1}, {"id": "x2", "k": "식사", "ko": "강변성외", "zh": "江边城外烤全鱼", "addr": "", "memo": "카오위 (구운 생선조림) · 매콤한 생선 요리", "food": "카오위 (구운 생선조림)", "extra": 1}, {"id": "x3", "k": "식사", "ko": "경운화 (베이징덕, 홍소육)", "zh": "京云华(新世界城店)", "addr": "上海市黄浦区南京西路2-68号新世界城9层", "memo": "", "food": "", "extra": 1}, {"id": "x4", "k": "식사", "ko": "그랜드마더", "zh": "上海姥姥家常饭馆", "addr": "", "memo": "상하이 본토 요리 · 동파육이 유명한 곳", "food": "상하이 본토 요리", "extra": 1}, {"id": "x5", "k": "식사", "ko": "남상만두", "zh": "南翔馒头店", "addr": "", "memo": "", "food": "", "extra": 1}, {"id": "x6", "k": "식사", "ko": "다동", "zh": "大董", "addr": "", "memo": "베이징덕 (카오야) · 미쉐린 가이드 등재", "food": "베이징덕 (카오야)", "extra": 1}, {"id": "x7", "k": "식사", "ko": "대호춘", "zh": "大壶春", "addr": "", "memo": "성젠바오 (튀김만두) · 미쉐린 가이드 등재", "food": "성젠바오 (튀김만두)", "extra": 1}, {"id": "x8", "k": "식사", "ko": "동북사계교자왕 (꿔바로우, 동북가정식)", "zh": "东北四季饺子王·家常菜(淮海中路店)", "addr": "上海市徐汇区淮海中路1791号", "memo": "", "food": "", "extra": 1}, {"id": "x9", "k": "식사", "ko": "딘타이펑", "zh": "鼎泰丰", "addr": "", "memo": "", "food": "", "extra": 1}, {"id": "x10", "k": "식사", "ko": "러춘궈", "zh": "罗春阁", "addr": "", "memo": "샤오롱바오 / 만두 · 상하이 전통 만두 전문점", "food": "샤오롱바오 / 만두", "extra": 1}, {"id": "x11", "k": "식사", "ko": "런허관 쉬후이점", "zh": "人和馆(徐汇店)", "addr": "上海市徐汇区肇嘉浜路407(嘉善路地铁站5号口步行230米)", "memo": "", "food": "", "extra": 1}, {"id": "x12", "k": "식사", "ko": "비스트로(HOXA Bistro)", "zh": "hoxa bistro现代新疆小酒馆(外滩沙美店)", "addr": "上海市黄浦区北京东路194号沙美大楼二楼", "memo": "", "food": "", "extra": 1}, {"id": "x13", "k": "식사", "ko": "빙청라오위지아(동북요리)", "zh": "冰城老于家", "addr": "", "memo": "", "food": "", "extra": 1}, {"id": "x14", "k": "식사", "ko": "산동잡곡전병", "zh": "山东杂粮煎饼", "addr": "", "memo": "지엔빙 · 아침 추천", "food": "지엔빙", "extra": 1}, {"id": "x15", "k": "식사", "ko": "산환환 훠궈", "zh": "山缓缓火锅(上海芮欧百货店)", "addr": "上海市静安区芮欧百货3层3B", "memo": "", "food": "", "extra": 1}, {"id": "x16", "k": "식사", "ko": "삼출산훠거", "zh": "三出山火锅", "addr": "", "memo": "", "food": "", "extra": 1}, {"id": "x17", "k": "식사", "ko": "소대동", "zh": "小大董", "addr": "", "memo": "베이징덕 (카오야) · '다동'의 캐주얼/가성비 버전 브랜드", "food": "베이징덕 (카오야)", "extra": 1}, {"id": "x18", "k": "식사", "ko": "소양생전", "zh": "小杨生煎", "addr": "", "memo": "성젠바오 (튀김만두) · 상하이 대표 만두 체인점", "food": "성젠바오 (튀김만두)", "extra": 1}, {"id": "x19", "k": "식사", "ko": "신장정통양꼬치", "zh": "新疆正宗羊肉串(浙江中路店)", "addr": "上海市黄浦区广东路587号", "memo": "", "food": "", "extra": 1}, {"id": "x20", "k": "식사", "ko": "신Q카오바 (양꼬치)", "zh": "新Q烤吧(斜土路店)", "addr": "上海市黄浦区斜土路688号", "memo": "", "food": "", "extra": 1}, {"id": "x21", "k": "식사", "ko": "양스덤플링", "zh": "杨生煎", "addr": "", "memo": "", "food": "", "extra": 1}, {"id": "x22", "k": "식사", "ko": "예상하이", "zh": "夜上海", "addr": "", "memo": "상하이 본토 요리 · 미쉐린 가이드 등재", "food": "상하이 본토 요리", "extra": 1}, {"id": "x23", "k": "식사", "ko": "워싱지", "zh": "裕兴记面馆", "addr": "", "memo": "게살 / 전통 국수 · 수저우식 국수 전문점", "food": "게살 / 전통 국수", "extra": 1}, {"id": "x24", "k": "식사", "ko": "장씨네", "zh": "庄氏隆兴·蟹粉面道", "addr": "", "memo": "게살 국수 · 상하이 특산 게살 비빔면", "food": "게살 국수", "extra": 1}, {"id": "x25", "k": "식사", "ko": "징원화(북경오리)", "zh": "京云华", "addr": "", "memo": "", "food": "", "extra": 1}, {"id": "x26", "k": "식사", "ko": "청년성주 (베이징덕)", "zh": "青年星厨(中海环宇城店)", "addr": "上海市普陀区铜川路699弄中海环宇城4层", "memo": "", "food": "", "extra": 1}, {"id": "x27", "k": "식사", "ko": "캔톤8호/딤섬", "zh": "汝南街总店", "addr": "", "memo": "", "food": "", "extra": 1}, {"id": "x28", "k": "식사", "ko": "하카산", "zh": "Hakkasan", "addr": "", "memo": "퓨전 중식 · 미쉐린 가이드 등재", "food": "퓨전 중식", "extra": 1}, {"id": "x29", "k": "식사", "ko": "희화아원 (베이징덕)", "zh": "羲和雅苑·北京烤鸭(陆家嘴中心店)", "addr": "上海市浦东新区浦东南路899号陆家嘴中心9楼", "memo": "", "food": "", "extra": 1}, {"id": "x30", "k": "카페", "ko": "13데 마르조(곰돌이 카페)", "zh": "13DE MARZO CAFÉ", "addr": "安福路322号4号楼1楼", "memo": "카페 / 패션 브랜드 · 음료에 귀여운 곰돌이를 달아줌", "food": "카페 / 패션 브랜드", "extra": 1}, {"id": "x31", "k": "카페", "ko": "뉴욕 베이글 뮤지엄", "zh": "纽约贝果博物馆", "addr": "", "memo": "베이글 / 카페 · 베이글 전문점", "food": "베이글 / 카페", "extra": 1}, {"id": "x32", "k": "카페", "ko": "두쑤스자 (버터떡)", "zh": "读酥世家(中海国际中心店)", "addr": "上海市黄浦区黄陂南路838弄3号地下室B131-2a室", "memo": "", "food": "", "extra": 1}, {"id": "x33", "k": "카페", "ko": "러러차 LELECHA", "zh": "乐乐茶", "addr": "", "memo": "과일차 / 베이커리 · 과일차와 더티 초코 빵이 유명", "food": "과일차 / 베이커리", "extra": 1}, {"id": "x34", "k": "카페", "ko": "루나베리", "zh": "LUNABERRi", "addr": "", "memo": "그릭요거트 / 양즈깐루 · 그릭요거트 볼 전문점", "food": "그릭요거트 / 양즈깐루", "extra": 1}, {"id": "x35", "k": "카페", "ko": "루시허", "zh": "泸溪河桃酥", "addr": "", "memo": "베이커리 / 디저트 · 버터떡", "food": "베이커리 / 디저트", "extra": 1}, {"id": "x36", "k": "카페", "ko": "릴리안 베이커리", "zh": "莉莲蛋挞", "addr": "", "memo": "에그타르트 / 베이커리 · 에그타르트로 유명함", "food": "에그타르트 / 베이커리", "extra": 1}, {"id": "x37", "k": "카페", "ko": "매너커피", "zh": "国客滨江店", "addr": "", "memo": "", "food": "", "extra": 1}, {"id": "x38", "k": "카페", "ko": "모어 요거트", "zh": "茉酸奶", "addr": "", "memo": "", "food": "", "extra": 1}, {"id": "x39", "k": "카페", "ko": "블루보틀", "zh": "蓝瓶咖啡", "addr": "", "memo": "", "food": "", "extra": 1}, {"id": "x40", "k": "카페", "ko": "스타벅스 리저브", "zh": "星巴克臻选(上海烘焙工坊)", "addr": "静安区南京西路789号N110至N201单元", "memo": "카페 · 세계 최대 규모급 매장", "food": "카페", "extra": 1}, {"id": "x41", "k": "카페", "ko": "아미수작", "zh": "阿嬷手作点单", "addr": "", "memo": "", "food": "", "extra": 1}, {"id": "x42", "k": "카페", "ko": "야인선생 젤라또", "zh": "野人先生Gelato(上海瑞虹天地太阳宫店)", "addr": "上海市虹口区瑞虹路181号瑞虹天地太阳宫5楼K53号", "memo": "", "food": "", "extra": 1}, {"id": "x43", "k": "카페", "ko": "차백도", "zh": "茶百道", "addr": "", "memo": "밀크티 / 과일차 · 가성비 좋고 메뉴가 다양함", "food": "밀크티 / 과일차", "extra": 1}, {"id": "x44", "k": "카페", "ko": "찰리타운 (밀크티)", "zh": "CHARLIETOWN红茶公司(静安嘉里中心店)", "addr": "上海市静安区南京西路1515号静安嘉里中心B2", "memo": "", "food": "", "extra": 1}, {"id": "x45", "k": "카페", "ko": "패왕차지", "zh": "霸王茶姬", "addr": "", "memo": "밀크티 / 차 · 인기 티 브랜드", "food": "밀크티 / 차", "extra": 1}, {"id": "x46", "k": "카페", "ko": "헤이티", "zh": "喜茶", "addr": "", "memo": "과일차 / 치즈폼 티 · 크림치즈폼과 생과일 티의 원조", "food": "과일차 / 치즈폼 티", "extra": 1}, {"id": "x47", "k": "카페", "ko": "홀리랜드", "zh": "好利来", "addr": "", "memo": "베이커리 / 디저트 · 반숙 치즈케이크 맛집", "food": "베이커리 / 디저트", "extra": 1}, {"id": "x48", "k": "카페", "ko": "황요우니엔가오", "zh": "黄油年糕", "addr": "", "memo": "", "food": "", "extra": 1}];
+P.push(...EX);
+const INFO=[{"c": "식사", "ko": "동북인가", "area": "지엔빙", "zh": "东北人家", "memo": "", "id": "i0", "tip": "꿔바로우는 바삭하고 새콤달달한 소스, 지삼선(가지·감자·피망 볶음)도 밥도둑이라 같이 시키기."}, {"c": "식사", "ko": "사계민복", "area": "북경오리", "zh": "四季民福烤鸭店", "memo": "", "id": "i1", "tip": "따종디엔핑에 예약 버튼이 없는 지점이 많아요. 호텔 프런트에 예약을 부탁하거나 일찍 가기. 와이탄 쪽 지점은 웨이팅이 길기로 유명."}, {"c": "식사", "ko": "점도덕", "area": "홍미창펀", "zh": "点都德·德小馆", "memo": "", "addr": "上海市浦东新区陆家嘴西路168号正大广场西区6楼614室", "id": "i2", "tip": "1인 1차 주문이 필수. 홍미창펀(6개 44위안)·쇼마이·샤오롱바오 추천. QR로 주문하고 알리페이 결제. 점심 피크 지나서 가면 덜 기다려요."}, {"c": "식사", "ko": "라오지스", "area": "홍소육, 마파두부, 볶음밥", "zh": "老吉士酒家", "memo": "", "addr": "上海市徐汇区天平路41号", "id": "i3", "tip": "점심 11:00–14:30, 저녁 17:00–21:30(중간 휴식). 번호표 QR로 대기 확인, 한국어 메뉴판 있음. 파와 구운 생선머리(葱烤鸦片鱼头)도 유명."}, {"c": "식사", "ko": "헌지우이치엔", "area": "양꼬치", "zh": "很久以前羊肉串", "memo": "예약은 따로 안 되고 앱 웨이팅 가능. 숙소에서 걸어서 5분 거리에 다푸루 지점(다푸루 403호)이 있어요.", "en": "Long Time Ago Mutton Chuan Dapu Rd Branch", "id": "i4", "tip": "추천: 양꼬치(12개 약 70위안), 감자, 쏸차이볶음, 토스트. 위챗에서 '很久以前羊肉串' 검색 → 원격 줄서기."}, {"c": "식사", "ko": "홍쿠이지아", "area": "마늘 마라룽샤", "zh": "红盔甲·小龙虾", "memo": "따종디엔핑(大众点评)으로 예약 가능.", "id": "i5", "tip": "인민광장점 기준 11:00–14:00, 16:30–02:30. 마늘롱샤 약 198위안, 껍질 까달라고 부탁 가능. 알리페이 결제."}, {"c": "식사", "ko": "하이디라오", "area": "훠궈", "zh": "海底捞火锅", "memo": "", "id": "i6", "tip": "위챗 미니프로그램 '海底捞'로 예약. 토마토탕+매운탕 반반 추천, 1인 약 120위안. 생일이면 예약 메모에 적으면 노래 불러줘요."}, {"c": "식사", "ko": "주광옥", "area": "훠궈", "zh": "朱光玉火锅馆", "memo": "", "id": "i7", "tip": "충칭식이라 꽤 매워요. 맵기는 微辣(약간 매운맛)로. 啵啵鱼豆花(생선두부), 虎皮凤爪(닭발), 牛乳冰(우유빙수)이 인기 메뉴."}, {"c": "음료", "ko": "모어요거트", "area": "아보카도 요거트, 피스타치오 아보카도 요거트", "zh": "茉酸奶", "memo": "", "id": "i8"}, {"c": "음료", "ko": "헤이티", "area": "망고사고, 다육포도", "zh": "喜茶", "memo": "한국에도 있어요.", "id": "i9", "tip": "한국에서도 유명한 다육포도(多肉葡萄)가 대표. 흑당 밀크티도 추천."}, {"c": "음료", "ko": "아마수작", "area": "쌀모찌밀크", "zh": "阿嬷手作", "memo": "", "id": "i10"}, {"c": "음료", "ko": "차지티", "area": "", "zh": "霸王茶姬", "memo": "한국에도 있어요.", "id": "i11", "tip": "시그니처는 백아절현(伯牙绝弦, 자스민 밀크티). 고소한 맛은 청청나산, 꽃향은 화전우롱. 대부분 20위안 안팎, 매장 QR로 주문."}, {"c": "배달", "ko": "소양생전", "area": "만두(성젠바오)", "zh": "小杨生煎", "memo": "", "id": "i12", "tip": "성젠바오는 갓 구운 뜨거운 게 제일 맛있어요. 육즙이 뜨거우니 살짝 구멍 내고 먹기."}, {"c": "배달", "ko": "레드립스", "area": "마라반", "zh": "", "memo": "", "id": "i12b"}, {"c": "배달", "ko": "위쿠", "area": "카오위 · 마라생선조림", "zh": "鱼酷", "memo": "", "id": "i13"}, {"c": "카페·디저트", "ko": "릴리안 베이커리", "area": "에그타르트", "zh": "莉莲蛋挞", "memo": "", "pick": 1, "id": "i14", "tip": "오리지널 7위안, 카라멜 크루아상 타르트 9.8위안이 인기. 신세계백화점(新世界城) B1점 10:00–22:00, 오후 늦게는 매진될 수 있어 오전 추천. 포장 전문."}, {"c": "카페·디저트", "ko": "아폴리 베이커리", "area": "에그타르트", "zh": "AP意大利料理面包坊", "memo": "우캉맨션에서 걸어서 3분. 에그타르트 맛있음.", "addr": "上海市徐汇区兴国路380号", "pick": 1, "id": "i15", "tip": "해리포터 분위기 인테리어로 유명, 주말엔 줄이 있어요. 트러플 햄치즈 크리스피 롤, 피스타치오 초코 크림빵이 인기."}, {"c": "마사지", "ko": "도원향", "area": "발마사지", "zh": "桃源乡", "memo": "제일 유명한 듯. 2호점 있음, 종아리 포함, 1시간 약 4만원.", "pick": 1, "id": "i16", "tip": "사전 예약 필수(안 하면 대기 길어요). 11:00–24:00. 1호점 남경동로 소피텔 하이랜드 4층, 2호점 제일백화점."}, {"c": "마사지", "ko": "캉다오", "area": "", "zh": "康道", "memo": "종아리는 안 해줘요.", "id": "i17", "tip": "남경동로점은 미니소 건물 10층. 매장 24시간, 예약은 11시–자정. 발마사지 3만원대, 전신 4만원대. 당일 예약도 비교적 쉽고, 미리 예약하면 현장가보다 훨씬 싸요."}, {"c": "헤드스파", "ko": "무쓰지", "area": "", "zh": "", "memo": "약하고 손톱을 쓴다는 후기가 있어요.", "id": "i18"}, {"c": "헤드스파", "ko": "상하이 푸동 루자주이", "area": "", "zh": "陆家嘴", "memo": "한국인 후기 제일 많음. 10:30–21:00.", "pick": 1, "id": "i19", "tip": "참고로 푸동 세기대도의 简宜生(지엔이성)도 한국인 후기가 많아요. 예약금 ¥100, 헤드스파+마사지 ¥368."}, {"c": "사진관", "ko": "g3 studio", "area": "밤티사진", "zh": "", "memo": "", "id": "i20"}, {"c": "사진관", "ko": "포토위드", "area": "초록배경", "zh": "自助照相馆(何东旧居店)", "memo": "", "id": "i21"}, {"c": "관광지", "ko": "디즈니랜드", "area": "", "zh": "上海迪士尼乐园", "memo": "", "addr": "浦东新区川沙新镇黄赵路310号", "id": "i22", "tip": "공식 앱 필수(대기시간·DPA 시간 확인). 연말이라 극성수기예요. 상하이에만 있는 주토피아 구역과 트론은 꼭. 마무리는 성 불꽃놀이."}, {"c": "관광지", "ko": "우캉맨션", "area": "", "zh": "武康大楼", "memo": "근처 우캉루에 구경할 거 많아요.", "addr": "淮海中路1850号", "id": "i23", "tip": "지하철 交通大学(자오퉁대학)역 7번 출구에서 걸어서 5분. 앞에서 스냅 사진 한 장 약 30위안. 사람 많으니 오전 추천."}, {"c": "관광지", "ko": "호통맨션", "area": "사진 스팟", "zh": "", "memo": "필수는 아니에요.", "id": "i24"}, {"c": "관광지", "ko": "12/31 새해 카운트다운", "area": "서른 되는 밤", "zh": "", "memo": "", "tip": "와이탄 공식 카운트다운·불꽃놀이는 아직 발표되지 않았어요. 31일 밤엔 19시 이후 주요 지하철역이 엄청 붐비니, 한 동네에 머무르고 늦은 이동은 줄이기. 디즈니는 31일·1일에 신년 특별 불꽃 쇼가 있어요.", "id": "i25"}];
+{const tm=Object.fromEntries(INFO.filter(x=>x.tip).map(x=>[x.ko,x.tip]));tm["상하이 디즈니랜드"]=tm["디즈니랜드"];P.forEach(p=>{if(tm[p.ko])p.tip=tm[p.ko]})}
+EX.forEach(x=>x.c="더 찾아볼 맛집·카페");
+const DAYS=[
+ {d:"12/29",w:"화",title:"출발",items:[["항공","ZE871 인천 → 푸동","fl:out"]]},
+ {d:"12/30",w:"수",title:"디즈니",items:[["이동","트립닷컴 픽업 택시","pk"],["숙소","픽업 택시로 숙소 도착 · 체크인","hotel"],["식사","동북인","dongbei"],["관광","디즈니랜드","disney"],["식사","하이디라오","haidilao"]]},
+ {d:"12/31",w:"목",title:"우캉맨션·난징동루",items:[["기타","출장메이크업","makeup"],["식사","점도덕","diandude"],["관광","우캉맨션","wukang"],["카페","아폴리 베이커리","apoli"],["마사지","도원향","taoyuan"],["식사","헌지우이치엔","henjiu"]]},
+ {d:"1/1",w:"금",title:"새해 첫날",items:[["식사","사계민복","siji"],["식사","홍쿠이지아","hongkui"]]},
+ {d:"1/2",w:"토",title:"마지막 날",items:[["식사","라오지스","laojishi"],["마사지","푸동 루자주이 헤드스파","headspa"],["식사","주광옥","zhuguangyu"],["이동","밤 11시 전 푸동공항 도착","pvg2"],["항공","ZE872 푸동 → 인천","fl:back"]]}
+];
+const FL={out:{no:"ZE871",a:"인천 ICN",at:"12/29 (화) 23:30",b:"상하이 푸동 PVG T2",bt:"12/30 (수) 00:40",m:"서울/인천 → 상하이/푸동 · 현지시간 기준"},back:{no:"ZE872",a:"상하이 푸동 PVG",at:"1/3 (일) 02:15",b:"인천 ICN",bt:"1/3 (일) 04:55",m:"날짜는 1/3이지만 실제로는 1/2(토) 밤에 공항으로!"}};
+const PK={sign:"혜린 폰 바우처 캡처 확인",rows:[["픽업","12/30 (수) 01:30 · 푸동공항 T2"],["만나는 곳","도착장 출구 · 기사님이 팻말 들고 대기"],["하차","SHANGHAI HAIXI HOTEL · 瑞金二路202号"],["항공편","ZE871"],["인원","성인 3명 · 짐 4개까지"],["차량","Mifa 9 (블랙) 6인승"],["무료취소","12/29 23:30 (현지시간) 전까지"]]};
+const pkCard=()=>`<div class="card"><span class="nm">트립닷컴 픽업 택시</span><div class="sign"><small>이 팻말을 찾으세요</small><b class="zh">${esc(PK.sign)}</b></div><dl class="pk">${PK.rows.map(([a,b])=>`<dt>${esc(a)}</dt><dd>${esc(b)}</dd>`).join("")}</dl><div class="memo" style="margin-top:6px">기사님 연락처와 팻말 이름은 혜린 폰의 바우처에 있어요.</div></div>`;
+const flCard=f=>`<div class="card"><span class="nm">이스타항공 ${esc(f.no)}</span><div class="flrow"><div><small>출발</small><b>${esc(f.at)}</b>${esc(f.a)}</div><span aria-hidden="true">→</span><div><small>도착</small><b>${esc(f.bt)}</b>${esc(f.b)}</div></div><div class="memo">${esc(f.m)}</div><div class="zhrow"><button class="cp" data-c="${esc(f.no)}">편명 복사 ${esc(f.no)}</button></div></div>`;
+const BK=[["7/14","항공권 · 이스타",0,"개인카드"],["7/21","숙소 · 하이시 호텔",0,"혜린 카드"],["12/1","디즈니 DPA6",0,"개인카드"],["12/16","공항 픽업 택시",0,"모임카드"]];
+const PH=[
+ ["택시·이동",[["请带我去这个地址","Qǐng dài wǒ qù zhège dìzhǐ","이 주소로 가주세요"],["在这里停一下","Zài zhèlǐ tíng yíxià","여기 세워주세요"],["去浦东机场","Qù Pǔdōng jīchǎng","푸동공항 가주세요"],["地铁站在哪里？","Dìtiě zhàn zài nǎlǐ?","지하철역 어디예요?"]]],
+ ["식당",[["三个人","Sān ge rén","세 명이에요"],["要等多久？","Yào děng duōjiǔ?","얼마나 기다려요?"],["微辣","Wēi là","약간만 맵게"],["不要辣","Bú yào là","안 맵게 해주세요"],["不要香菜","Bú yào xiāngcài","고수 빼주세요"],["这个，一份","Zhège, yí fèn","이거 하나요"],["打包","Dǎbāo","포장해주세요"],["买单","Mǎidān","계산할게요"]]],
+ ["결제·쇼핑",[["可以用支付宝吗？","Kěyǐ yòng Zhīfùbǎo ma?","알리페이 돼요?"],["多少钱？","Duōshao qián?","얼마예요?"],["便宜一点吧","Piányi yìdiǎn ba","좀 깎아주세요"]]],
+ ["마사지",[["轻一点","Qīng yìdiǎn","살살 해주세요"],["重一点","Zhòng yìdiǎn","세게 해주세요"],["很舒服","Hěn shūfu","시원해요"]]],
+ ["급할 때",[["洗手间在哪里？","Xǐshǒujiān zài nǎlǐ?","화장실 어디예요?"],["我不会说中文","Wǒ bú huì shuō Zhōngwén","중국어 못해요"],["请帮帮我","Qǐng bāngbang wǒ","도와주세요"],["我是韩国人","Wǒ shì Hánguó rén","한국 사람이에요"]]]
+];
+const CK=[["여권","유효기간 6개월 이상 남았는지"],["무비자 입국 조건 재확인","출발 직전 대사관 공지 확인"],["알리페이 + 해외카드 연결","식당·택시·지하철 거의 다 이걸로"],["위챗 설치","식당 원격 줄서기(헌지우이치엔 등)"],["eSIM 또는 로밍","카톡·구글·인스타 쓰려면 필요"],["고덕지도(高德地图) 설치","장소 검색·길찾기"],["디디(DiDi) 또는 알리페이 택시","한국 번호로 미리 가입"],["상하이 디즈니 공식 앱","DPA 시간·대기시간 확인"],["항공권 e티켓 캡처","ZE871 / ZE872"],["트립닷컴 픽업 택시 바우처 캡처","T2 도착장 출구에서 기사님 만나기"],["보조배터리","기내 반입만, 용량 확인"],["패딩·핫팩","12월 말 상하이는 쌀쌀해요"],["소액 현금 위안","카드 안 될 때 대비"]];
+
+const $=i=>document.getElementById(i);
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+const byId=Object.fromEntries(P.map(p=>[p.id,p]));
+let ls;try{ls=window.localStorage;ls.getItem("x")}catch(e){ls=null}
+const get=(k,d)=>{try{const v=ls&&ls.getItem(k);return v==null?d:JSON.parse(v)}catch(e){return d}};
+const set=(k,v)=>{try{ls&&ls.setItem(k,JSON.stringify(v))}catch(e){}};
+
+const toast=t=>{const e=$("toast");e.textContent=t;e.classList.add("on");clearTimeout(toast.t);toast.t=setTimeout(()=>e.classList.remove("on"),1400)};
+const copy=async t=>{try{await navigator.clipboard.writeText(t);toast("복사됨 · "+t)}catch(e){toast("길게 눌러 직접 복사해주세요")}};
+const amap=p=>"https://uri.amap.com/search?keyword="+encodeURIComponent(p.zh||p.en||p.ko)+"&city=上海";
+
+const placeCard=p=>`<div class="card${p.pick?" pick":""}">${(p.zh||p.addr||p.en)?`<a class="nm lk" href="${amap(p)}" target="_blank" rel="noopener">${esc(p.ko)}<span class="ar" aria-hidden="true">↗</span></a>`:`<span class="nm">${esc(p.ko)}</span>`}${p.area?` <span class="memo">· ${esc(p.area)}</span>`:""}
+<div class="zhrow">${p.zh?`<button class="cp zh" data-c="${esc(p.zh)}">${esc(p.zh)}</button>`:""}${p.en?`<button class="cp" data-c="${esc(p.en)}">${esc(p.en)}</button>`:""}${p.addr?`<button class="cp addr zh" data-c="${esc(p.addr)}">${esc(p.addr)}</button>`:""}</div>
+${p.memo?`<div class="memo" style="margin-top:6px">${esc(p.memo)}</div>`:""}${p.tip?`<div class="tip"><b>찾아본 팁</b> ${esc(p.tip)}</div>`:""}
+</div>`;
+
+/* tabs */
+const TABS=[["plan","일정","M5 5h14v15H5zM5 10h14M9 3v4M15 3v4"],["places","정보","M12 21s-7-6.5-7-12a7 7 0 0 1 14 0c0 5.5-7 12-7 12zM12 11.5a2.5 2.5 0 1 0 0-5 2.5 2.5 0 0 0 0 5"],["talk","회화","M4 5h16v11H9l-5 4zM8 9h8M8 12h5"],["tools","준비","M5 12l4 4 10-10"],["book","예약","M4 7h16v12H4zM8 7V5h8v2M4 12h16"]];
+$("tabs").innerHTML=TABS.map(([k,t,d])=>`<button role="tab" id="t-${k}" data-tab="${k}"><span>${t}</span></button>`).join("");
+{const t0=new Date();t0.setHours(0,0,0,0);const dd=Math.round((new Date(2026,11,29)-t0)/864e5);$("dday").textContent=dd>0?"D-"+dd:dd===0?"D-DAY":(dd>=-4?"DAY "+(1-dd):"END");}
+let curTab="plan";const updHead=()=>{const on=curTab==="plan";document.querySelector("header").hidden=!on;document.body.classList.toggle("nohead",!on)};
+const show=k=>{if(!TABS.some(t=>t[0]===k))k="plan";curTab=k;TABS.forEach(([x])=>{$("s-"+x).hidden=x!==k;$("t-"+x).setAttribute("aria-selected",x===k)});set("tab",k);updHead()};
+$("tabs").addEventListener("click",e=>{const b=e.target.closest("[data-tab]");if(b){show(b.dataset.tab);if(location.hash!=="#"+b.dataset.tab)history.replaceState(null,"","#"+b.dataset.tab);scrollTo(0,0)}});
+addEventListener("hashchange",()=>show(location.hash.slice(1)));
+
+/* days */
+const now=new Date();const md=(now.getMonth()+1)+"/"+now.getDate();
+let day=DAYS.findIndex(d=>d.d===md);
+const SUM=[["12/29","화","ZE871 23:30 인천 출발"],["12/30","수","새벽 도착 · 디즈니랜드 · 하이디라오"],["12/31","목","메이크업 · 점도덕 · 우캉맨션 · 아폴리 · 도원향 · 헌지우이치엔"],["1/1","금","서른! · 사계민복 · 홍쿠이지아"],["1/2","토","라오지스 · 루자주이 헤드스파 · 주광옥 · 공항"],["1/3","일","ZE872 02:15 출발 → 04:55 인천"]];
+const drawDay=()=>{updHead();
+ $("days").innerHTML=`<button aria-pressed="${day<0}" data-d="-1">요약</button>`+DAYS.map((d,i)=>`<button aria-pressed="${i===day}" data-d="${i}">${esc(d.d)}<br>${esc(d.w)}</button>`).join("");
+ if(day<0){$("timeline").className="sum";$("timeline").innerHTML=SUM.map(([d,w,t],i)=>`<li${i<5?` data-d="${i}"`:""}><b>${d} ${w}</b><span>${esc(t)}</span></li>`).join("");return}
+ $("timeline").className="tl";
+ $("timeline").innerHTML=DAYS[day].items.map(([k,t,id])=>{const p=id&&byId[id];return `<li>${id==="pk"?pkCard():id&&id.startsWith("fl:")?flCard(FL[id.slice(3)]):p?placeCard(Object.assign({},p,{k})):`<div class="card"><span class="nm">${esc(t)}</span></div>`}</li>`}).join("");
+};
+$("days").addEventListener("click",e=>{const b=e.target.closest("[data-d]");if(b){day=+b.dataset.d;drawDay()}});
+$("timeline").addEventListener("click",e=>{if(day>=0)return;const l=e.target.closest("li[data-d]");if(l){day=+l.dataset.d;drawDay()}});
+drawDay();
+
+/* places */
+const CATS=["식사","음료","카페·디저트","배달","마사지","헤드스파","사진관","관광지"];
+let src="mine",kind="전체";
+const kinds=()=>src==="mine"?["전체",...CATS]:["전체","맛집","카페"];
+const drawFilters=()=>{$("filters").innerHTML=kinds().map(k=>`<button data-k="${k}" aria-pressed="${k===kind}">${k}</button>`).join("")};
+const drawPlaces=()=>{const q=$("q").value.trim().toLowerCase();
+ const all=src==="mine"?INFO:EX.map(x=>Object.assign({},x,{c:x.k==="식사"?"맛집":"카페"}));
+ const r=all.filter(p=>(kind==="전체"||p.c===kind)&&(!q||[p.ko,p.zh,p.en,p.addr,p.area,p.memo,p.tip,p.food,p.c].join(" ").toLowerCase().includes(q)));
+ const cats=src==="mine"?CATS:["맛집","카페"];
+ $("plist").innerHTML=(src==="ref"?`<p class="memo" style="margin:0">참고한 상하이 메모 사이트에서 가져온 곳이에요.</p>`:"")+(r.length?cats.map(c=>{const g=r.filter(p=>p.c===c);return g.length?`<h3 class="more">${esc(c)} <small>${g.length}</small></h3>`+g.map(placeCard).join(""):""}).join(""):`<p class="memo">검색 결과가 없어요.</p>`)};
+$("filters").addEventListener("click",e=>{const b=e.target.closest("[data-k]");if(!b)return;kind=b.dataset.k;drawFilters();drawPlaces()});
+$("seg").addEventListener("click",e=>{const b=e.target.closest("[data-s]");if(!b)return;src=b.dataset.s;kind="전체";[...$("seg").children].forEach(x=>x.setAttribute("aria-pressed",x.dataset.s===src));drawFilters();drawPlaces()});
+drawFilters();
+$("q").addEventListener("input",drawPlaces);
+drawPlaces();
+
+/* big card */
+const big=(a,b,c,d)=>{$("b1").textContent=a;$("b2").textContent=b;$("b3").textContent=c;$("b4").textContent=d;$("big").hidden=false;$("bigx").focus()};
+const closeBig=()=>{$("big").hidden=true};
+$("bigx").addEventListener("click",closeBig);
+addEventListener("keydown",e=>{if(e.key==="Escape")closeBig()});
+
+document.addEventListener("click",e=>{
+ const c=e.target.closest("[data-c]");if(c){copy(c.dataset.c);return}
+ const g=e.target.closest("[data-big]");if(g){const p=byId[g.dataset.big];big(p.zh||p.en||p.ko,p.addr||"","请带我去这里，谢谢！",p.ko+" · 이곳으로 가주세요");return}
+ const h=e.target.closest("[data-ph]");if(h){const [z,y,k]=h.dataset.ph.split("|");big(z,y,"",k)}
+});
+
+/* phrases */
+$("phrases").innerHTML=PH.map(([g,l])=>`<h3>${esc(g)}</h3><div class="phr">${l.map(([z,y,k])=>`<button class="ph" data-ph="${esc(z+"|"+y+"|"+k)}"><span class="zh">${esc(z)}</span><span class="py">${esc(y)}</span> · <span class="ko">${esc(k)}</span></button>`).join("")}</div>`).join("");
+
+/* calc */
+const rate=()=>parseFloat($("rate").value)||0;
+const fmt=n=>Math.round(n).toLocaleString("ko-KR");
+$("rate").value=get("rate",200);
+$("cny").addEventListener("input",()=>{const v=parseFloat($("cny").value);$("krw").value=isNaN(v)?"":Math.round(v*rate())});
+$("krw").addEventListener("input",()=>{const v=parseFloat($("krw").value);$("cny").value=isNaN(v)||!rate()?"":(v/rate()).toFixed(1)});
+$("rate").addEventListener("input",()=>{set("rate",rate());$("cny").dispatchEvent(new Event("input"));drawQuick()});
+const drawQuick=()=>{$("quick").innerHTML=[10,30,50,100,200,500].map(v=>`<button data-y="${v}">¥${v} = ₩${fmt(v*rate())}</button>`).join("")};
+$("quick").addEventListener("click",e=>{const b=e.target.closest("[data-y]");if(b){$("cny").value=b.dataset.y;$("cny").dispatchEvent(new Event("input"))}});
+drawQuick();
+
+/* checklist */
+const done=get("chk",{});
+$("checklist").innerHTML=CK.map(([t,s],i)=>`<li><label><input type="checkbox" id="ck${i}" ${done[i]?"checked":""}><span>${esc(t)}<small>${esc(s)}</small></span></label></li>`).join("");
+const prog=()=>{const n=CK.filter((_,i)=>$("ck"+i).checked).length;$("bar").style.width=(n/CK.length*100)+"%"};
+$("checklist").addEventListener("change",e=>{const i=e.target.id.slice(2);done[i]=e.target.checked;set("chk",done);prog()});
+prog();
+
+/* bookings */
+$("tot").textContent="₩"+fmt(BK.reduce((a,b)=>a+b[2],0));
+$("bkrows").innerHTML=BK.map(([d,t,a,w])=>`<li><div><b>${esc(t)}</b><small>${esc(w)} · ${esc(d)}</small></div></li>`).join("");
+$("hotelcard").innerHTML=placeCard(byId.hotel).replace(/^<div class="card">/,"");
+
+show((location.hash.slice(1))||get("tab","plan"));
+}
+</script>
+<script type="module">const h=self.claude?.hot,$=i=>document.getElementById(i),v=e=>/checkbox|radio/.test(e.type)?e.checked:e.value,was={},t={},L=new Promise(r=>addEventListener('DOMContentLoaded',r)).then(()=>document.querySelectorAll('input,textarea,select').forEach(e=>{if(/^[cr]|-o/.test(e.type)||!/[^a-z](file|select-m.*|pass(wd|words?|code|phrase|port)?|pwd|[a-z]*(secret|token)|(api|private)[\W_]*keys?|cc(n.*)?|(credit|debit)?card(n.*)?|cv[vc]|security[\W_]*(code|num.*)|ssn|iban|pin(code)?|t?otp|(account|routing)[\W_]*n(um(ber)?|o)|one-time)[^a-z]/i.test(['',e.type,e.id,e.name,e.autocomplete,e.ariaLabel,e.placeholder,e.labels?.[0]?.textContent,''].join().replace(/[A-Z]+/g,c=>' '+c)))was[e.id]=v(e)}));let n=0;for(const x of['keydown','pointerdown'])addEventListener(x,e=>e.isTrusted&&(n=0),true);addEventListener('input',e=>{t[e.target.id]=1;h?.snapshot(()=>({_:Object.keys(t).filter(i=>i in was&&$(i)).map(i=>[i,was[i],v($(i))]),n:n+1}))},true);h?.ready(async d=>{await L;if((n=d.n|0)<9)d._?.forEach(([i,a,b])=>{const e=$(i),c=e&&v(e);if(e&&was[i]===a&&c!==b)if(b===!!b)e.click();else if(e.value=b,e.value!==b)e.value=c;else for(const x of['input','change'])e.dispatchEvent(new Event(x,{bubbles:true}))})})</script>
+</body>
+</html>
