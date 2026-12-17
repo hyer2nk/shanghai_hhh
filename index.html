@@ -9,10 +9,10 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@400;600;800&family=Noto+Sans+SC:wght@500;700&display=swap" rel="stylesheet">
 <style>
-:root,:root[data-theme=dark],:root[data-theme=light]{color-scheme:light;--bg:#fffaea;--card:#fff;--ink:#3b2a12;--mute:#85704d;--red:#ffe382;--redd:#b86200;--jade:#1f9b7f;--line:#f5e2a6;--chip:#fff0bf;--yel:#fff}
+:root,:root[data-theme=dark],:root[data-theme=light]{color-scheme:light;--c1:#c9e0ff;--c1t:#2f5f9e;--c2:#c8ecd9;--c2t:#23795a;--c3:#ffe382;--c3t:#8a6100;--c4:#ffd3cc;--c4t:#b2473a;--c5:#e4d8fa;--c5t:#6a4ca8;--c6:#ffd8e6;--c6t:#a83a68;--bg:#fffaea;--card:#fff;--ink:#3b2a12;--mute:#85704d;--red:#ffe382;--redd:#b86200;--jade:#1f9b7f;--line:#f5e2a6;--chip:#fff0bf;--yel:#fff}
 *{box-sizing:border-box;min-width:0;-webkit-tap-highlight-color:transparent}
 html{background:#fff1c4}
-body{margin:0 auto;max-width:480px;min-height:100vh;background:var(--bg);color:var(--ink);font:14px/1.55 "Noto Sans KR",system-ui,sans-serif;overflow-x:clip;box-shadow:0 0 40px rgba(230,170,0,.2)}
+body{margin:0 auto;max-width:480px;min-height:100vh;background:var(--bg);color:var(--ink);font:13px/1.55 "Noto Sans KR",system-ui,sans-serif;overflow-x:clip;box-shadow:0 0 40px rgba(230,170,0,.2)}
 h1,h2,h3,.nm,.fl b,.total b{font-weight:700;letter-spacing:-.02em}
 nav button span,.days button{font-weight:500}
 html{word-break:keep-all;overflow-wrap:break-word;line-break:strict}
@@ -41,7 +41,7 @@ header{padding:calc(16px + env(safe-area-inset-top)) 16px 4px}
 .notch{position:absolute;right:71px;width:18px;height:18px;border-radius:50%;background:var(--bg)}
 .notch.t{top:-9px}.notch.b{bottom:-9px}
 nav{position:fixed;left:50%;transform:translateX(-50%);bottom:0;width:100%;max-width:480px;z-index:10;background:var(--card);border-top:2px solid var(--line);padding-bottom:env(safe-area-inset-bottom);border-radius:22px 22px 0 0;box-shadow:0 -4px 16px rgba(230,170,0,.15)}
-nav .wrap{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));padding:6px 6px}
+nav .wrap{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));padding:6px 6px}
 nav button{border:0;background:transparent;color:var(--mute);padding:6px 2px;min-height:50px;border-radius:16px;cursor:pointer;display:flex;align-items:center;justify-content:center}
 nav button svg{width:24px;height:24px}
 nav button span{font-size:13px;white-space:nowrap}
@@ -73,33 +73,46 @@ main{padding:16px 16px calc(100px + env(safe-area-inset-bottom))}
 body.nohead main{padding-top:calc(16px + env(safe-area-inset-top))}
 header[hidden]{display:none}
 section[hidden]{display:none}
-h2{font-size:20px;line-height:1.15;margin:8px 0 12px;color:var(--redd)}
+h2{font-size:18px;line-height:1.15;margin:8px 0 12px;color:var(--redd)}
 .note{background:var(--chip);border:2px dashed #f0a800;border-radius:18px;padding:12px 14px;font-size:15px;margin:0 0 14px}
 .note b{color:var(--redd)}
 .days{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:6px;margin-bottom:14px}
-.days button{border:2px solid var(--line);background:var(--card);border-radius:14px;padding:6px 0;min-height:44px;cursor:pointer;text-align:center;line-height:1.25;font-size:12px}
-.days button[aria-pressed=true]{border-color:var(--red);background:var(--red);color:var(--ink)}
-.sum{list-style:none;margin:0;padding:0;background:var(--card);border:2px solid var(--line);border-radius:20px}
-.sum li{display:grid;grid-template-columns:76px minmax(0,1fr);gap:8px;padding:12px 14px;border-bottom:1px dashed var(--line);font-size:13px;cursor:pointer}.sum li:last-child{border:0;cursor:default}
-.sum b{font-weight:600}
+.days button{border:2px solid var(--line);background:var(--card);border-radius:12px;padding:4px 0;min-height:34px;cursor:pointer;text-align:center;line-height:1.2;font-size:12px}
+.days button[aria-pressed=true]{border-color:var(--dc,var(--red));background:var(--dc,var(--red));color:var(--ink)}
+.days button[style]{border-color:color-mix(in srgb,var(--dc) 70%,white)}
+.sum{list-style:none;margin:0;padding:0;display:grid;gap:10px}
+.sum li{display:grid;grid-template-columns:52px minmax(0,1fr);gap:12px;align-items:start;background:var(--card);border:2px solid var(--line);border-radius:18px;padding:12px 14px;cursor:pointer}
+.sum li.fl{padding:10px 14px;background:transparent;border-style:dashed;cursor:default}
+.sum li[style]{border-color:color-mix(in srgb,var(--dc) 75%,white)}
+.sum li .dn{background:var(--dc);border-radius:14px;padding:8px 0;align-self:stretch;display:flex;flex-direction:column;justify-content:center}
+.sum li .dn b{color:var(--dt)}
+.sum li.fl .dn{background:none;padding:0}
+.sum li.big{background:linear-gradient(135deg,#efe6ff,#ffe3ec);border-color:#dccbf6}
+.dn{text-align:center;line-height:1}.dn b{display:block;font-size:20px;font-weight:700}.dn small{display:block;font-size:11px;color:var(--mute);margin-top:4px}
+.sum li .dn small{color:var(--dt);opacity:.8}
+.st{font-size:13.5px;font-weight:700;margin:1px 0 5px}.st small{font-size:12px;font-weight:400;color:var(--mute);margin-left:6px}
+.sum li.big .st small{color:#6b4e00}
+.chips{display:flex;flex-wrap:wrap;gap:4px}.chips span{font-size:11.5px;padding:2px 8px;border-radius:10px;background:color-mix(in srgb,var(--dc,var(--chip)) 45%,white);color:var(--ink)}
+.sum li.big .chips span{background:rgba(255,255,255,.7)}
+.sum li.fl .st{margin:0;font-size:13px;font-weight:500}
 .tl{list-style:none;margin:0;padding:0;border-left:3px solid var(--line);margin-left:8px}
 .tl li{position:relative;padding:0 0 14px 18px}
 .tl li::before{content:"";position:absolute;left:-9px;top:18px;width:15px;height:15px;border-radius:50%;background:var(--bg);border:3px solid #f0a800}
-.card{background:var(--card);border:2px solid var(--line);border-radius:20px;padding:12px 14px}
+.card{background:var(--card);border:2px solid var(--line);border-radius:18px;padding:10px 12px}
 .tag{display:inline-block;font-size:13px;font-weight:600;padding:1px 8px;border-radius:10px;background:var(--chip);color:var(--redd);margin-right:6px}
 .tag.k-관광{background:#e3f3ee;color:var(--jade)}
 .tag.k-카페,.tag.k-마사지{background:#f1ecfa;color:#5b3fa0}
 .tag.k-기타,.tag.k-이동,.tag.k-숙소{background:#eee;color:var(--mute)}
-.nm{font-size:16px}
+.nm{font-size:14px}
 .lk{color:inherit;text-decoration:underline;text-decoration-color:var(--red);text-decoration-thickness:2px;text-underline-offset:3px}.lk .ar{font-size:13px;color:var(--jade);margin-left:4px;text-decoration:none;display:inline-block}
 .flrow{display:grid;grid-template-columns:minmax(0,1fr) auto minmax(0,1fr);gap:8px;align-items:center;margin:10px 0 6px;font-size:12px;color:var(--mute)}
-.flrow b{display:block;color:var(--ink);font-size:14px;font-weight:600}.flrow small{display:block;font-size:13px}
+.flrow b{display:block;color:var(--ink);font-size:13px;font-weight:600}.flrow small{display:block;font-size:13px}
 .sign{margin:10px 0;background:var(--chip);border:2px solid var(--red);border-radius:14px;padding:10px 12px;text-align:center}.sign small{display:block;color:var(--mute);font-size:13px}.sign b{font-size:clamp(14px,4.4vw,17px);font-weight:600;overflow-wrap:anywhere}
-.pk{display:grid;grid-template-columns:auto minmax(0,1fr);gap:4px 12px;margin:0;font-size:13px}.pk dt{color:var(--mute)}.pk dd{margin:0}
+.pk{display:grid;grid-template-columns:auto minmax(0,1fr);gap:3px 12px;margin:0;font-size:12.5px}.pk dt{color:var(--mute)}.pk dd{margin:0}
 .tag.k-항공{background:#e6f0ff;color:#2a5bb8}
-.memo{color:var(--mute);font-size:13px}
+.memo{color:var(--mute);font-size:12.5px}
 .zhrow{display:flex;flex-wrap:wrap;gap:6px;margin-top:8px}
-.cp{border:1px dashed var(--line);background:transparent;border-radius:10px;padding:5px 9px;min-height:34px;cursor:pointer;text-align:left;font-size:14px}
+.cp{border:1px dashed var(--line);background:transparent;border-radius:10px;padding:4px 8px;min-height:30px;cursor:pointer;text-align:left;font-size:13px}
 .cp:active{background:var(--chip)}
 .cp.addr{font-size:12px}
 .acts{display:flex;gap:6px;margin-top:8px;flex-wrap:wrap}
@@ -107,16 +120,17 @@ h2{font-size:20px;line-height:1.15;margin:8px 0 12px;color:var(--redd)}
 .acts .map{background:var(--jade);color:#fff}
 .acts .taxi{background:var(--ink);color:var(--bg)}
 .tip{font-size:12.5px;margin-top:8px;background:#fff6d6;border-radius:12px;padding:8px 10px}.tip b{display:block;font-size:11px;font-weight:600;color:var(--redd);margin-bottom:2px}
-.search{width:100%;font-size:16px;padding:12px 14px;border-radius:12px;border:1px solid var(--line);background:var(--card);color:var(--ink);margin-bottom:10px}
+.search{width:100%;font-size:16px;padding:9px 12px;border-radius:12px;border:1px solid var(--line);background:var(--card);color:var(--ink);margin-bottom:10px}
 .search:focus,.cp:focus-visible,.acts a:focus-visible,.acts button:focus-visible,.days button:focus-visible{outline:3px solid var(--red);outline-offset:2px}
 .filters{display:flex;flex-wrap:wrap;gap:6px;margin-bottom:12px}
-.filters button{border:1px solid var(--line);background:var(--card);border-radius:16px;padding:4px 10px;min-height:34px;font-size:13px;cursor:pointer}
+.filters button{border:1px solid var(--line);background:var(--card);border-radius:14px;padding:3px 9px;min-height:30px;font-size:12px;cursor:pointer}
 .filters button[aria-pressed=true]{background:var(--ink);color:var(--bg)}
 .list{display:grid;gap:10px}
 .seg{display:grid;grid-template-columns:1fr 1fr;background:var(--chip);border-radius:16px;padding:4px;margin:4px 0 12px}
-.seg button{border:0;background:transparent;border-radius:12px;min-height:40px;font-weight:600;font-size:14px;color:var(--mute);cursor:pointer}
+.seg button{border:0;background:transparent;border-radius:12px;min-height:36px;font-weight:600;font-size:13px;color:var(--mute);cursor:pointer}
 .seg button[aria-pressed=true]{background:var(--card);color:var(--ink);box-shadow:0 1px 3px rgba(0,0,0,.08)}
-.more{margin:16px 0 0;font-size:16px}.more:first-child{margin-top:0}
+.grp{display:grid;gap:10px}.grp .card{border-color:color-mix(in srgb,var(--dc) 70%,white)}.grp .tip{background:color-mix(in srgb,var(--dc) 35%,white)}.grp .lk{text-decoration-color:var(--dc)}
+.more{margin:16px 0 0;font-size:14px;display:flex;align-items:center;gap:6px}.more i{width:10px;height:10px;border-radius:50%;background:var(--dc)}.more:first-child{margin-top:0}
 .more small{color:var(--mute);font-weight:400;font-size:14px}
 </style>
 <main>
@@ -137,10 +151,10 @@ h2{font-size:20px;line-height:1.15;margin:8px 0 12px;color:var(--redd)}
 <style>
 .phr{display:grid;gap:8px}
 .ph{width:100%;text-align:left;cursor:pointer;background:var(--card);border:1px solid var(--line);border-radius:12px;padding:10px 14px;min-height:44px}
-.ph .zh{font-size:18px;font-weight:600;display:block;line-height:1.3}
+.ph .zh{font-size:16px;font-weight:600;display:block;line-height:1.3}
 .ph .py{color:var(--jade);font-size:12px}
-.ph .ko{font-size:13px}
-h3{font-size:15px;margin:18px 0 8px}
+.ph .ko{font-size:12.5px}
+h3{font-size:14px;margin:18px 0 8px}
 </style>
 <section id="s-talk" hidden>
   <h2>바로 쓰는 중국어</h2>
@@ -181,14 +195,14 @@ h3{font-size:15px;margin:18px 0 8px}
 <style>
 .bk{list-style:none;margin:0;padding:0;background:var(--card);border:2px solid var(--line);border-radius:20px}
 .bk li{display:flex;justify-content:space-between;align-items:center;gap:10px;padding:12px 16px;border-bottom:1px solid var(--line)}.bk li:last-child{border:0}
-.bk b{display:block;font-weight:600}.bk small{color:var(--mute);font-size:13px}.bk .n{font-weight:600;font-variant-numeric:tabular-nums;white-space:nowrap}
+.bk b{display:block;font-weight:600;font-size:13px}.bk small{color:var(--mute);font-size:13px}.bk .n{font-weight:600;font-variant-numeric:tabular-nums;white-space:nowrap}
 .total{display:flex;justify-content:space-between;align-items:baseline;margin:0 0 10px}
 .total b{font-size:22px}
 .hotel{margin-top:16px}
 </style>
 <section id="s-book" hidden>
   <h2>예약 내역</h2>
-  <b id="tot" hidden></b>
+  <div class="total"><span class="memo">지금까지 결제한 금액</span><b id="tot"></b></div>
   <ul class="bk" id="bkrows"></ul>
   <div class="card hotel" id="hotelcard"></div>
 </section>
@@ -253,7 +267,7 @@ const FL={out:{no:"ZE871",a:"인천 ICN",at:"12/29 (화) 23:30",b:"상하이 푸
 const PK={sign:"혜린 폰 바우처 캡처 확인",rows:[["픽업","12/30 (수) 01:30 · 푸동공항 T2"],["만나는 곳","도착장 출구 · 기사님이 팻말 들고 대기"],["하차","SHANGHAI HAIXI HOTEL · 瑞金二路202号"],["항공편","ZE871"],["인원","성인 3명 · 짐 4개까지"],["차량","Mifa 9 (블랙) 6인승"],["무료취소","12/29 23:30 (현지시간) 전까지"]]};
 const pkCard=()=>`<div class="card"><span class="nm">트립닷컴 픽업 택시</span><div class="sign"><small>이 팻말을 찾으세요</small><b class="zh">${esc(PK.sign)}</b></div><dl class="pk">${PK.rows.map(([a,b])=>`<dt>${esc(a)}</dt><dd>${esc(b)}</dd>`).join("")}</dl><div class="memo" style="margin-top:6px">기사님 연락처와 팻말 이름은 혜린 폰의 바우처에 있어요.</div></div>`;
 const flCard=f=>`<div class="card"><span class="nm">이스타항공 ${esc(f.no)}</span><div class="flrow"><div><small>출발</small><b>${esc(f.at)}</b>${esc(f.a)}</div><span aria-hidden="true">→</span><div><small>도착</small><b>${esc(f.bt)}</b>${esc(f.b)}</div></div><div class="memo">${esc(f.m)}</div><div class="zhrow"><button class="cp" data-c="${esc(f.no)}">편명 복사 ${esc(f.no)}</button></div></div>`;
-const BK=[["7/14","항공권 · 이스타",0,"개인카드"],["7/21","숙소 · 하이시 호텔",0,"혜린 카드"],["12/1","디즈니 DPA6",0,"개인카드"],["12/16","공항 픽업 택시",0,"모임카드"]];
+const BK=[["7/14","항공권 · 이스타",1189800,"개인카드"],["7/21","숙소 · 하이시 호텔",577205,"혜린 카드"],["12/1","디즈니 DPA6",912117,"개인카드"],["12/16","공항 픽업 택시",55622,"모임카드"]];
 const PH=[
  ["택시·이동",[["请带我去这个地址","Qǐng dài wǒ qù zhège dìzhǐ","이 주소로 가주세요"],["在这里停一下","Zài zhèlǐ tíng yíxià","여기 세워주세요"],["去浦东机场","Qù Pǔdōng jīchǎng","푸동공항 가주세요"],["地铁站在哪里？","Dìtiě zhàn zài nǎlǐ?","지하철역 어디예요?"]]],
  ["식당",[["三个人","Sān ge rén","세 명이에요"],["要等多久？","Yào děng duōjiǔ?","얼마나 기다려요?"],["微辣","Wēi là","약간만 맵게"],["不要辣","Bú yào là","안 맵게 해주세요"],["不要香菜","Bú yào xiāngcài","고수 빼주세요"],["这个，一份","Zhège, yí fèn","이거 하나요"],["打包","Dǎbāo","포장해주세요"],["买单","Mǎidān","계산할게요"]]],
@@ -280,21 +294,21 @@ ${p.memo?`<div class="memo" style="margin-top:6px">${esc(p.memo)}</div>`:""}${p.
 </div>`;
 
 /* tabs */
-const TABS=[["plan","일정","M5 5h14v15H5zM5 10h14M9 3v4M15 3v4"],["places","정보","M12 21s-7-6.5-7-12a7 7 0 0 1 14 0c0 5.5-7 12-7 12zM12 11.5a2.5 2.5 0 1 0 0-5 2.5 2.5 0 0 0 0 5"],["talk","회화","M4 5h16v11H9l-5 4zM8 9h8M8 12h5"],["tools","준비","M5 12l4 4 10-10"],["book","예약","M4 7h16v12H4zM8 7V5h8v2M4 12h16"]];
+const TABS=[["plan","일정","M5 5h14v15H5zM5 10h14M9 3v4M15 3v4"],["places","정보","M12 21s-7-6.5-7-12a7 7 0 0 1 14 0c0 5.5-7 12-7 12zM12 11.5a2.5 2.5 0 1 0 0-5 2.5 2.5 0 0 0 0 5"],["talk","회화","M4 5h16v11H9l-5 4zM8 9h8M8 12h5"],["book","예약","M4 7h16v12H4zM8 7V5h8v2M4 12h16"]];
 $("tabs").innerHTML=TABS.map(([k,t,d])=>`<button role="tab" id="t-${k}" data-tab="${k}"><span>${t}</span></button>`).join("");
 {const t0=new Date();t0.setHours(0,0,0,0);const dd=Math.round((new Date(2026,11,29)-t0)/864e5);$("dday").textContent=dd>0?"D-"+dd:dd===0?"D-DAY":(dd>=-4?"DAY "+(1-dd):"END");}
 let curTab="plan";const updHead=()=>{const on=curTab==="plan";document.querySelector("header").hidden=!on;document.body.classList.toggle("nohead",!on)};
 const show=k=>{if(!TABS.some(t=>t[0]===k))k="plan";curTab=k;TABS.forEach(([x])=>{$("s-"+x).hidden=x!==k;$("t-"+x).setAttribute("aria-selected",x===k)});set("tab",k);updHead()};
-$("tabs").addEventListener("click",e=>{const b=e.target.closest("[data-tab]");if(b){show(b.dataset.tab);if(location.hash!=="#"+b.dataset.tab)history.replaceState(null,"","#"+b.dataset.tab);scrollTo(0,0)}});
+$("tabs").addEventListener("click",e=>{const b=e.target.closest("[data-tab]");if(b){show(b.dataset.tab);if(location.hash!=="#"+b.dataset.tab){try{history.replaceState(null,"","#"+b.dataset.tab)}catch(err){}}scrollTo(0,0)}});
 addEventListener("hashchange",()=>show(location.hash.slice(1)));
 
 /* days */
 const now=new Date();const md=(now.getMonth()+1)+"/"+now.getDate();
 let day=DAYS.findIndex(d=>d.d===md);
-const SUM=[["12/29","화","ZE871 23:30 인천 출발"],["12/30","수","새벽 도착 · 디즈니랜드 · 하이디라오"],["12/31","목","메이크업 · 점도덕 · 우캉맨션 · 아폴리 · 도원향 · 헌지우이치엔"],["1/1","금","서른! · 사계민복 · 홍쿠이지아"],["1/2","토","라오지스 · 루자주이 헤드스파 · 주광옥 · 공항"],["1/3","일","ZE872 02:15 출발 → 04:55 인천"]];
+const SUM=[["12","29","화","출발",["ZE871 23:30 인천"],"fl"],["12","30","수","디즈니 데이",["새벽 도착","디즈니랜드","하이디라오"]],["12","31","목","우캉맨션 & 난징동루",["메이크업","점도덕","우캉맨션","아폴리","도원향","헌지우이치엔"]],["1","1","금","서른 되는 날",["사계민복","홍쿠이지아"],"big"],["1","2","토","루자주이 & 마지막 밤",["라오지스","헤드스파","주광옥","공항으로"]],["1","3","일","귀국",["ZE872 02:15 → 04:55 인천"],"fl"]];
 const drawDay=()=>{updHead();
- $("days").innerHTML=`<button aria-pressed="${day<0}" data-d="-1">요약</button>`+DAYS.map((d,i)=>`<button aria-pressed="${i===day}" data-d="${i}">${esc(d.d)}<br>${esc(d.w)}</button>`).join("");
- if(day<0){$("timeline").className="sum";$("timeline").innerHTML=SUM.map(([d,w,t],i)=>`<li${i<5?` data-d="${i}"`:""}><b>${d} ${w}</b><span>${esc(t)}</span></li>`).join("");return}
+ $("days").innerHTML=`<button aria-pressed="${day<0}" data-d="-1">요약</button>`+DAYS.map((d,i)=>`<button aria-pressed="${i===day}" data-d="${i}" ${i?`style="--dc:var(--c${[5,1,2,5,4][i]});--dt:var(--c${[5,1,2,5,4][i]}t)"`:""}>${esc(d.d)}</button>`).join("");
+ if(day<0){$("timeline").className="sum";$("timeline").innerHTML=SUM.map(([m,d,w,t,c,k],i)=>k==="fl"?`<li class="fl"><div class="dn"><small>${m}/${d} ${w}</small></div><div class="st">${esc(t)} <small>${esc(c.join(" · "))}</small></div></li>`:`<li class="${k||""}" data-d="${i}" style="--dc:var(--c${[5,1,2,5,4][i]});--dt:var(--c${[5,1,2,5,4][i]}t)"><div class="dn"><b>${d}</b><small>${m}월 ${w}</small></div><div><div class="st">${esc(t)}</div><div class="chips">${c.map(x=>`<span>${esc(x)}</span>`).join("")}</div></div></li>`).join("");return}
  $("timeline").className="tl";
  $("timeline").innerHTML=DAYS[day].items.map(([k,t,id])=>{const p=id&&byId[id];return `<li>${id==="pk"?pkCard():id&&id.startsWith("fl:")?flCard(FL[id.slice(3)]):p?placeCard(Object.assign({},p,{k})):`<div class="card"><span class="nm">${esc(t)}</span></div>`}</li>`}).join("");
 };
@@ -303,6 +317,7 @@ $("timeline").addEventListener("click",e=>{if(day>=0)return;const l=e.target.clo
 drawDay();
 
 /* places */
+const CC={"식사":"var(--c4)","음료":"var(--c1)","카페·디저트":"var(--c6)","배달":"var(--c5)","마사지":"var(--c2)","헤드스파":"var(--c2)","사진관":"var(--c5)","관광지":"var(--c1)","맛집":"var(--c4)","카페":"var(--c6)"};
 const CATS=["식사","음료","카페·디저트","배달","마사지","헤드스파","사진관","관광지"];
 let src="mine",kind="전체";
 const kinds=()=>src==="mine"?["전체",...CATS]:["전체","맛집","카페"];
@@ -311,7 +326,7 @@ const drawPlaces=()=>{const q=$("q").value.trim().toLowerCase();
  const all=src==="mine"?INFO:EX.map(x=>Object.assign({},x,{c:x.k==="식사"?"맛집":"카페"}));
  const r=all.filter(p=>(kind==="전체"||p.c===kind)&&(!q||[p.ko,p.zh,p.en,p.addr,p.area,p.memo,p.tip,p.food,p.c].join(" ").toLowerCase().includes(q)));
  const cats=src==="mine"?CATS:["맛집","카페"];
- $("plist").innerHTML=(src==="ref"?`<p class="memo" style="margin:0">참고한 상하이 메모 사이트에서 가져온 곳이에요.</p>`:"")+(r.length?cats.map(c=>{const g=r.filter(p=>p.c===c);return g.length?`<h3 class="more">${esc(c)} <small>${g.length}</small></h3>`+g.map(placeCard).join(""):""}).join(""):`<p class="memo">검색 결과가 없어요.</p>`)};
+ $("plist").innerHTML=(src==="ref"?`<p class="memo" style="margin:0">참고한 상하이 메모 사이트에서 가져온 곳이에요.</p>`:"")+(r.length?cats.map(c=>{const g=r.filter(p=>p.c===c);return g.length?`<div class="grp" style="--dc:${CC[c]||"var(--line)"}"><h3 class="more"><i></i>${esc(c)} <small>${g.length}</small></h3>`+g.map(placeCard).join("")+`</div>`:""}).join(""):`<p class="memo">검색 결과가 없어요.</p>`)};
 $("filters").addEventListener("click",e=>{const b=e.target.closest("[data-k]");if(!b)return;kind=b.dataset.k;drawFilters();drawPlaces()});
 $("seg").addEventListener("click",e=>{const b=e.target.closest("[data-s]");if(!b)return;src=b.dataset.s;kind="전체";[...$("seg").children].forEach(x=>x.setAttribute("aria-pressed",x.dataset.s===src));drawFilters();drawPlaces()});
 drawFilters();
@@ -353,7 +368,7 @@ prog();
 
 /* bookings */
 $("tot").textContent="₩"+fmt(BK.reduce((a,b)=>a+b[2],0));
-$("bkrows").innerHTML=BK.map(([d,t,a,w])=>`<li><div><b>${esc(t)}</b><small>${esc(w)} · ${esc(d)}</small></div></li>`).join("");
+$("bkrows").innerHTML=BK.map(([d,t,a,w])=>`<li><div><b>${esc(t)}</b><small>${esc(w)} · ${esc(d)}</small></div><span class="n">₩${fmt(a)}</span></li>`).join("");
 $("hotelcard").innerHTML=placeCard(byId.hotel).replace(/^<div class="card">/,"");
 
 show((location.hash.slice(1))||get("tab","plan"));
